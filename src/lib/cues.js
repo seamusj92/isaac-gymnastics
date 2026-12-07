@@ -6,6 +6,19 @@
 let ctx = null
 let voice = null
 let speechPrimed = false
+let _liveUtterance = null // keep a reference: Chrome can garbage-collect and cut off utterances
+let speakTimer = null
+
+const synthOf = () => (typeof window !== 'undefined' ? window.speechSynthesis : null)
+
+// Voices load asynchronously on Chrome/Android; pick one as soon as they arrive.
+if (synthOf()) {
+  const onVoices = () => {
+    voice = pickVoice() || voice
+  }
+  if (synthOf().addEventListener) synthOf().addEventListener('voiceschanged', onVoices)
+  else synthOf().onvoiceschanged = onVoices
+}
 
 export const AUDIO_MODES = ['voice', 'beeps', 'off']
 export const AUDIO_MODE_LABEL = { voice: 'Voice + Beeps', beeps: 'Beeps only', off: 'Sound off' }
@@ -42,18 +55,20 @@ export function unlockAudio() {
     ctx = null
   }
 
-  // 2) Speech: speaking a silent utterance inside the gesture lets later speech play on iOS.
+  // 2) Speech: a silent utterance spoken inside the gesture unlocks later speech on iOS.
+  //    Done once per page load, and never with cancel(), so it can't cut off an announcement.
   try {
-    const synth = window.speechSynthesis
-    // Prime once per page load; repeating it would cut off an announcement that's playing.
-    if (synth && !speechPrimed) {
-      speechPrimed = true
+    const synth = synthOf()
+    if (synth) {
+      synth.resume() // un-sticks Chrome/Android if the engine was left paused
       voice = voice || pickVoice()
-      if (!voice && 'onvoiceschanged' in synth) synth.onvoiceschanged = () => (voice = pickVoice())
-      synth.cancel()
-      const u = new SpeechSynthesisUtterance(' ')
-      u.volume = 0
-      synth.speak(u)
+      if (!speechPrimed) {
+        speechPrimed = true
+        const u = new SpeechSynthesisUtterance(' ')
+        u.volume = 0
+        _liveUtterance = u
+        synth.speak(u)
+      }
     }
   } catch {
     // Speech not available; beeps still work.
@@ -61,7 +76,9 @@ export function unlockAudio() {
 }
 
 function tone(freq, ms, { type = 'square', volume = 0.25, at = 0 } = {}) {
-  if (!ctx || ctx.state !== 'running') return
+  if (!ctx || ctx.state === 'closed') return
+  // iOS can leave the context "interrupted" after a call or app switch; try to wake it.
+  if (ctx.state !== 'running') ctx.resume().catch(() => {})
   const t0 = ctx.currentTime + at
   const osc = ctx.createOscillator()
   const gain = ctx.createGain()
@@ -100,29 +117,47 @@ export function celebrateTone() {
 }
 
 export function speak(text) {
+  const synth = synthOf()
+  if (!synth || !text) return
   try {
-    const synth = window.speechSynthesis
-    if (!synth || !text) return
-    voice = voice || pickVoice()
-    synth.cancel() // never let announcements queue up behind each other
-    const u = new SpeechSynthesisUtterance(text)
-    if (voice) u.voice = voice
-    u.lang = voice?.lang || 'en-US'
-    u.rate = 1
-    u.pitch = 1.05
-    u.volume = 1
-    synth.speak(u)
+    clearTimeout(speakTimer)
+    const say = () => {
+      const u = new SpeechSynthesisUtterance(text)
+      voice = voice || pickVoice()
+      if (voice) u.voice = voice
+      u.lang = voice?.lang || 'en-US'
+      u.rate = 0.95
+      u.pitch = 1.05
+      u.volume = 1
+      _liveUtterance = u
+      synth.resume()
+      synth.speak(u)
+    }
+    // Only interrupt when something is actually playing, then give the engine a beat:
+    // speak() straight after cancel() is silently dropped on some Android and iOS versions.
+    if (synth.speaking || synth.pending) {
+      synth.cancel()
+      speakTimer = setTimeout(say, 120)
+    } else {
+      say()
+    }
   } catch {
     // ignore
   }
 }
 
 export function stopSpeech() {
+  clearTimeout(speakTimer)
   try {
-    window.speechSynthesis?.cancel()
+    const synth = synthOf()
+    if (synth && (synth.speaking || synth.pending)) synth.cancel()
   } catch {
     // ignore
   }
+}
+
+export function speechSupported() {
+  return !!synthOf()
 }
 
 export async function requestWakeLock() {

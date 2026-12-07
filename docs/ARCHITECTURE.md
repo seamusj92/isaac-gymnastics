@@ -34,6 +34,8 @@ src/
 
 Step 2 added: `components/BlockPlayer.jsx` (guided timer: get-ready → move → transition → block complete), `components/RoutineCards.jsx`, `components/BlockIcon.jsx`, `components/ui.jsx`, `lib/routine.js` (builds timed steps from blocks or a skill's prep), `lib/cues.js` (beeps + screen wake lock).
 
+Movement visuals: `components/MovementIllustration.jsx` draws each drill from `data/poses.js` (angle-based poses, solved by `lib/figure.js`, with arrows and multi-frame motion). Add `"videoSrc": "/videos/<drill-id>.mp4"` to a drill in curriculum.json (file in `public/videos/`) and the player shows that looping video instead, falling back to the drawing if it fails. Open the app at `/#poses` to see every drawing.
+
 Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
 
 ## curriculum.json schema
@@ -57,7 +59,8 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
     "id", "title", "short", "icon": "Zap|Target|Wind", "color", "minutes",
     "description", "safety", "drills": ["<drillId>"]
   }],
-  // drills may also carry "sides": true (played left then right) and "cues": ["short cue"]
+  // drills may also carry "sides": true (played left then right), "cues": ["short cue"],
+  // and "videoSrc": "/videos/<id>.mp4" (optional looping demo; the SVG pose is the fallback)
   "sessionTemplate": {
     "generalWarmup": ["<drillId>"], "cooldown": ["<drillId>"],
     "focusSkillCount": 3, "targetMinutes": [10, 15]

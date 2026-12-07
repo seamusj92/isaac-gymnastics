@@ -3,6 +3,7 @@ import { useProgress } from '../state/progress-context'
 import { STATUS_META, prereqsMet, skillProgress, statusOf } from '../lib/progress'
 import { drillDose, getDrill, phaseById, skillById } from '../lib/curriculum'
 import { STATUSES } from '../lib/storage'
+import MovementIllustration from './MovementIllustration'
 
 export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep }) {
   const { state, setStatus, logPractice } = useProgress()
@@ -25,7 +26,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
   }
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto bg-slate-50">
+    <div className="safe-x fixed inset-0 z-40 overflow-y-auto bg-slate-50">
       <div className="mx-auto max-w-5xl pb-[max(env(safe-area-inset-bottom),2.5rem)]">
         <div
           className="px-4 pb-6 pt-[max(env(safe-area-inset-top),1rem)] text-slate-900 md:px-8 md:pb-8"
@@ -93,7 +94,14 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
             <ol className="space-y-2">
               {drills.map((d, i) => (
                 <li key={d.id} className="flex gap-3 rounded-xl bg-emerald-50 p-3">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white">{i + 1}</span>
+                  <div className="relative h-16 w-16 shrink-0">
+                    <div className="h-full w-full overflow-hidden rounded-full bg-white ring-2 ring-emerald-200">
+                      <MovementIllustration id={d.id} color="#059669" frameIndex={0} className="h-full w-full" />
+                    </div>
+                    <span className="absolute -left-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white ring-2 ring-white">
+                      {i + 1}
+                    </span>
+                  </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-bold text-slate-800">{d.name}</span>

@@ -11,8 +11,10 @@ import PracticeScreen from './screens/PracticeScreen'
 import MeScreen from './screens/MeScreen'
 import { prepSegment, routineSegments } from './lib/routine'
 import { unlockAudio } from './lib/cues'
+import PoseGallery from './components/PoseGallery'
 
 export default function App() {
+  if (typeof window !== 'undefined' && window.location.hash.startsWith('#poses')) return <PoseGallery />
   return (
     <ProgressProvider>
       <Shell />

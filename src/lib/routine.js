@@ -24,6 +24,7 @@ function stepsForDrills(drillIds, segmentId) {
       cues: d.cues?.length ? d.cues : [d.cue],
       reps: d.durationSec ? null : d.reps || null,
       workSec: workSecFor(d),
+      videoSrc: d.videoSrc || null, // optional looping demo, e.g. /videos/cat-cow.mp4
     }
     if (d.sides) {
       steps.push({ ...base, key: `${segmentId}-${id}-L`, side: 'Left side' })
@@ -92,5 +93,5 @@ export function formatMinutes(sec) {
 
 export function formatClock(sec) {
   const s = Math.max(0, Math.ceil(sec))
-  return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s)
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
