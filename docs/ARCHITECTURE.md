@@ -44,6 +44,8 @@ Trampoline, shuffle and custom routines: the Practice tab has Floor | Trampoline
 
 Stretch & Muscle Map: `components/MuscleMap.jsx` (flat front/back vector character with tappable zones), `components/MuscleExplorer.jsx` (full-screen explorer: Front/Back toggle, zone card with what the area helps with, 1–2 stretches with cues and Left/Right reminders, Start Stretch Timer), `components/MuscleMapCard.jsx` (small entry card on Today, Practice > Floor and Me). `stretchSegment(zoneId)` in `lib/routine.js` runs the zone's stretches in the BlockPlayer (`kind: 'stretch'`).
 
+Install: `lib/install.js` captures `beforeinstallprompt` at startup (imported in main.jsx) and exposes `useInstall()` ({ installed, ios, canPrompt, promptInstall }). `components/InstallPrompt.jsx` has the Me-tab card (1-tap install on Android/Chromium, 2-step Share → Add to Home Screen guide on iOS, menu hint elsewhere) and a dismissible pill at the bottom of Today (`settings.installPillDismissed`). Both hide when running standalone. PNG icons live in `public/` (pwa-192x192, pwa-512x512, maskable-icon-512x512, apple-touch-icon). Installing on a phone needs the built app served over HTTPS.
+
 Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
 
 ## curriculum.json schema
@@ -104,7 +106,7 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   "skills": { "<skillId>": { "status": "not_started|learning|practicing|mastered", "practiceCount", "lastPracticed", "masteredAt" } },
   "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|block|prep|trampoline|custom|stretch", "title"?, "blockIds": [], "skillIds": [], "durationSec" }],
   "customRoutines": [{ "id", "name", "drillIds": [], "createdAt", "updatedAt" }],
-  "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false }
+  "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false, "installPillDismissed": false }
 }
 ```
 Export wraps this as `{ app: "isaac-gymnastics", exportedAt, data }`.

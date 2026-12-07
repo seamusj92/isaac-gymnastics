@@ -7,6 +7,7 @@ import { FullRoutineCard } from '../components/RoutineCards'
 import BlockIcon from '../components/BlockIcon'
 import { Card, SectionTitle } from '../components/ui'
 import MuscleMapCard from '../components/MuscleMapCard'
+import { InstallPill } from '../components/InstallPrompt'
 
 export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
   const { state } = useProgress()
@@ -61,6 +62,8 @@ export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
         </div>
         <p className="mt-6 px-1 text-xs leading-relaxed text-slate-400">{curriculum.disclaimer}</p>
       </section>
+
+      <InstallPill className="md:col-span-2" />
     </div>
   )
 }

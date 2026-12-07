@@ -4,6 +4,7 @@ import { useProgress } from '../state/progress-context'
 import { exportState, parseImportFile } from '../lib/storage'
 import { skillById } from '../lib/curriculum'
 import MuscleMapCard from '../components/MuscleMapCard'
+import InstallCard from '../components/InstallPrompt'
 import { blockById } from '../lib/routine'
 
 function sessionLabel(s) {
@@ -91,6 +92,8 @@ export default function MeScreen({ onOpenMap }) {
       </section>
 
       <MuscleMapCard onOpen={onOpenMap} />
+
+      <InstallCard />
 
       <section className={card}>
         <h3 className="mb-1 font-extrabold">Backup</h3>

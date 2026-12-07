@@ -22,6 +22,7 @@ export function createDefaultState() {
       parentPin: null,
       audioMode: 'voice', // 'voice' | 'beeps' | 'off'
       shuffleBlocks: false, // mix up the moves inside each block (blocks stay in order)
+      installPillDismissed: false, // the small 'Install the app' pill on Today
     },
   }
 }
