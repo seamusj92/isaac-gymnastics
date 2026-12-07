@@ -6,6 +6,8 @@ import { skillById } from '../lib/curriculum'
 import { blockById } from '../lib/routine'
 
 function sessionLabel(s) {
+  if (s.type === 'trampoline') return `Trampoline: ${s.title || 'workout'}`
+  if (s.type === 'custom') return `⭐ ${s.title || 'My routine'}`
   if (s.type === 'block') return (s.blockIds || []).map((id) => blockById[id]?.title || id).join(', ')
   if (s.type === 'prep') return `Body prep: ${(s.skillIds || []).map((id) => skillById[id]?.name || id).join(', ')}`
   return (s.skillIds || []).map((id) => skillById[id]?.name || id).join(', ')

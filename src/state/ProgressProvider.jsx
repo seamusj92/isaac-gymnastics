@@ -83,18 +83,34 @@ export function ProgressProvider({ children }) {
   }, [])
 
   // Logs a completed guided block / body-prep segment. Counts toward the streak.
-  const logSession = useCallback(({ type, blockIds = [], skillIds = [], durationSec = null }) => {
+  const logSession = useCallback(({ type, title = null, blockIds = [], skillIds = [], durationSec = null }) => {
     setState((prev) => ({
       ...prev,
       sessions: [
         ...prev.sessions,
-        { id: newId(), date: todayKey(), at: new Date().toISOString(), type, blockIds, skillIds, durationSec },
+        { id: newId(), date: todayKey(), at: new Date().toISOString(), type, title, blockIds, skillIds, durationSec },
       ],
     }))
   }, [])
 
   const updateSettings = useCallback((patch) => {
     setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }))
+  }, [])
+
+  // Custom routines: upsert by id, newest first.
+  const saveRoutine = useCallback((routine) => {
+    const now = new Date().toISOString()
+    const r = { ...routine, id: routine.id || `r-${newId()}`, createdAt: routine.createdAt || now, updatedAt: now }
+    setState((prev) => {
+      const list = prev.customRoutines || []
+      const exists = list.some((x) => x.id === r.id)
+      return { ...prev, customRoutines: exists ? list.map((x) => (x.id === r.id ? r : x)) : [r, ...list] }
+    })
+    return r
+  }, [])
+
+  const deleteRoutine = useCallback((id) => {
+    setState((prev) => ({ ...prev, customRoutines: (prev.customRoutines || []).filter((x) => x.id !== id) }))
   }, [])
 
   const updateProfile = useCallback((patch) => {
@@ -105,8 +121,8 @@ export function ProgressProvider({ children }) {
   const resetAll = useCallback(() => setState(createDefaultState()), [])
 
   const value = useMemo(
-    () => ({ state, setStatus, logPractice, logSession, updateProfile, updateSettings, replaceState, resetAll, toast, setToast }),
-    [state, setStatus, logPractice, logSession, updateProfile, updateSettings, replaceState, resetAll, toast],
+    () => ({ state, setStatus, logPractice, logSession, saveRoutine, deleteRoutine, updateProfile, updateSettings, replaceState, resetAll, toast, setToast }),
+    [state, setStatus, logPractice, logSession, saveRoutine, deleteRoutine, updateProfile, updateSettings, replaceState, resetAll, toast],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>

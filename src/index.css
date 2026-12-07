@@ -61,6 +61,11 @@ button:focus-visible {
     min-width: 10rem;
     min-height: 10rem;
   }
+  /* Trampoline workouts show a safety banner, so the circle gives up that height. */
+  .with-banner .player-ring {
+    width: min(31vw, calc(100dvh - 10.5rem), 26rem);
+    height: min(31vw, calc(100dvh - 10.5rem), 26rem);
+  }
 }
 .player-time {
   font-size: clamp(2.25rem, 8vmin, 4.5rem);

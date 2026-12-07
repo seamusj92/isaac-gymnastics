@@ -18,6 +18,17 @@ const catPose = { ...quad, torso: -13, bend: 9, head: 55 }
 const cowPose = { ...quad, torso: -17, bend: -8, head: -45 }
 const downDog = { torso: 40, head: 70, armL: [40, 40], armR: [38, 38], legL: [124, 124], legR: [122, 122], footL: 8, footR: 8 }
 
+// Motorcycle / stuck landing: knees bent well forward, hips back, arms reaching forward.
+const landed = { torso: -58, head: -66, armL: [-4, 0], armR: [2, 6], legL: [38, 118], legR: [42, 121], footL: 0, footR: 0 }
+// Trampoline bases (upright only).
+const reachSide = { ...standSide, armL: [-97, -97], armR: [-85, -85], pointed: true }
+const reachFront = { ...standFront, armL: [-104, -100], armR: [-76, -80], pointed: true }
+const landedFront = { ...standFront, armL: [112, 86], armR: [68, 94], legL: [104, 78], legR: [76, 102] }
+const seat = { torso: -102, head: -94, armL: [102, 96], armR: [98, 92], legL: [-2, -2], legR: [1, 1], pointed: true }
+const kneel = { torso: -88, head: -86, armL: [8, 2], armR: [4, -2], legL: [92, 180], legR: [88, 180], footL: 180, footR: 180 }
+const jumpUp = { t: 'line', a: ['H', -28, 24], b: ['H', -28, -14] }
+const tramp = (def) => ({ surface: 'tramp', ...def })
+
 const up = (j, dx = 0, from = 4, to = -12) => ({ t: 'line', a: [j, dx, from], b: [j, dx, to] })
 const updown = (j, dx = 0, from = 4, to = -12) => ({ t: 'line', a: [j, dx, from], b: [j, dx, to], both: true })
 
@@ -152,11 +163,9 @@ export const POSES = {
     frames: [plank, { ...plank, torso: -14, armL: [125, 55], armR: [122, 58], legL: [120, -170], legR: [118, -168], footL: -170, footR: -168 }],
   },
   'landing-stance': {
-    frameMs: 1100,
-    frames: [
-      { ...standSide, armL: [-100, -100], armR: [-84, -84], pointed: true, lift: 16 },
-      { ...standSide, torso: -62, head: -80, armL: [-4, -4], armR: [2, 2], legL: [33, 122], legR: [30, 120], footL: 0, footR: 0 },
-    ],
+    // Quick hop, then a long stuck landing: deep knee bend, arms reaching forward.
+    frameMs: [550, 1800],
+    frames: [{ ...standSide, armL: [-100, -100], armR: [-84, -84], pointed: true, lift: 14 }, landed],
   },
   'plank-shoulder-taps': {
     frameMs: 800,
@@ -361,6 +370,91 @@ export const POSES = {
     footL: -95,
     footR: -60,
   },
+
+  // ---------- Trampoline (upright only: no flips, no inversions) ----------
+  'tramp-straight-bounce': tramp({
+    frameMs: [650, 450],
+    frames: [
+      { ...reachSide, lift: 30, arrows: [jumpUp] },
+      { ...standSide, torso: -86, armL: [64, 84], armR: [56, 76], legL: [78, 102], legR: [76, 104] },
+    ],
+  }),
+  'tramp-center-bounces': tramp({
+    props: [{ t: 'cross' }],
+    frameMs: [600, 450],
+    frames: [
+      { ...standFront, pointed: true, lift: 26 },
+      landedFront,
+    ],
+  }),
+  'tramp-motorcycle-stop': tramp(landed),
+  'tramp-tuck-jump': tramp({
+    frameMs: [450, 700, 650],
+    frames: [
+      { ...reachSide, lift: 10 },
+      { torso: -84, head: -80, armL: [74, 34], armR: [70, 30], legL: [-38, 98], legR: [-35, 95], pointed: true, lift: 40, arrows: [jumpUp] },
+      landed,
+    ],
+  }),
+  'tramp-straddle-jump': tramp({
+    frameMs: [450, 750, 650],
+    frames: [
+      { ...reachFront, lift: 10 },
+      { front: true, torso: -90, armL: [160, 158], armR: [20, 22], legL: [158, 158], legR: [22, 22], pointed: true, lift: 44 },
+      landedFront,
+    ],
+  }),
+  'tramp-pike-jump': tramp({
+    frameMs: [450, 750, 650],
+    frames: [
+      { ...reachSide, lift: 10 },
+      { torso: -68, head: -55, armL: [26, 26], armR: [30, 30], legL: [-3, -3], legR: [1, 1], pointed: true, lift: 46, arrows: [jumpUp] },
+      landed,
+    ],
+  }),
+  'tramp-star-jump': tramp({
+    frameMs: [450, 750, 650],
+    frames: [
+      { ...standFront, lift: 8 },
+      { front: true, torso: -90, armL: [-142, -142], armR: [-38, -38], legL: [118, 118], legR: [62, 62], pointed: true, lift: 38 },
+      landedFront,
+    ],
+  }),
+  'tramp-half-turn': tramp({
+    frameMs: [600, 500, 700],
+    arrows: [{ t: 'spin', c: ['M', 0, 0], r: 26 }],
+    frames: [
+      { ...reachSide, lift: 26 },
+      { ...reachFront, lift: 32 },
+      { ...reachSide, mirror: true, lift: 26 },
+    ],
+  }),
+  'tramp-full-turn': tramp({
+    frameMs: 420,
+    arrows: [{ t: 'spin', c: ['M', 0, 0], r: 26 }],
+    frames: [
+      { ...reachSide, lift: 26 },
+      { ...reachFront, lift: 32 },
+      { ...reachSide, mirror: true, lift: 32 },
+      { ...reachFront, lift: 26 },
+    ],
+  }),
+  'tramp-seat-drop': tramp({
+    frameMs: [600, 1200],
+    frames: [{ ...reachSide, lift: 24 }, seat],
+  }),
+  'tramp-knee-drop': tramp({
+    frameMs: [600, 1200],
+    frames: [{ ...reachSide, lift: 20 }, kneel],
+  }),
+  'tramp-swivel-hips': tramp({
+    frameMs: [900, 650, 900],
+    frames: [
+      seat,
+      { ...reachFront, lift: 26, arrows: [{ t: 'spin', c: ['M', 0, 0], r: 26 }] },
+      { ...seat, mirror: true },
+    ],
+  }),
 }
 
 export function getPose(id) {

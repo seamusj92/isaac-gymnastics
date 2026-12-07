@@ -77,7 +77,8 @@ function Figure({ pose, color }) {
   const { s, tx, ty } = placement(j, { lift: pose.lift ?? 0, shiftX: pose.shiftX ?? 0 })
   const far = pose.front ? NEAR : FAR
   const headAngle = (pose.head ?? pose.torso ?? -90) + (pose.rotate ?? 0)
-  const eye = polar(j.Hd, 4.2, headAngle + 90)
+  const eo = polar([0, 0], 4.2, headAngle + 90)
+  const eye = [j.Hd[0] + (pose.mirror ? -eo[0] : eo[0]), j.Hd[1] + eo[1]]
   return (
     <g transform={`translate(${tx} ${ty}) scale(${s})`}>
       <Limbs j={j} side="L" color={far} arm />
@@ -104,9 +105,31 @@ function Props({ props, frame }) {
       const x = p.side === 'right' ? tx + b.maxX * s + 4 : tx + b.minX * s - 14
       return <rect key={i} x={x} y={36} width={10} height={FLOOR - 34} rx={3} fill="#cbd5e1" />
     }
+    if (p.t === 'cross') return <rect key={i} x={90} y={FLOOR + 1} width={20} height={4.5} rx={2} fill="#ef4444" />
     if (p.t === 'floorline') return <line key={i} x1={100} y1={FLOOR - 2} x2={100} y2={FLOOR + 11} stroke="#64748b" strokeWidth={3} strokeDasharray="3 3" />
     return null
   })
+}
+
+// Trampoline bed (instead of the floor mat): dark bed, springs and padded frame.
+function Trampoline() {
+  const y = FLOOR + 1
+  return (
+    <g>
+      <rect x={12} y={y + 9} width={176} height={7} rx={3.5} fill="#0ea5e9" />
+      <line x1={34} y1={y + 16} x2={30} y2={y + 40} stroke="#64748b" strokeWidth={4} strokeLinecap="round" />
+      <line x1={166} y1={y + 16} x2={170} y2={y + 40} stroke="#64748b" strokeWidth={4} strokeLinecap="round" />
+      {[30, 42, 54, 66, 78, 90, 102, 114, 126, 138, 150, 162, 172].map((x) => (
+        <line key={x} x1={x} y1={y + 3} x2={x} y2={y + 10} stroke="#94a3b8" strokeWidth={1.6} />
+      ))}
+      <rect x={24} y={y} width={152} height={4.5} rx={2.25} fill="#1e293b" />
+    </g>
+  )
+}
+
+function Surface({ def }) {
+  if (def.surface === 'tramp') return <Trampoline />
+  return <rect x={16} y={FLOOR + 1} width={168} height={10} rx={5} fill="#dbe3ee" />
 }
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -121,18 +144,20 @@ export default function MovementIllustration({ id, color = '#6366f1', animate = 
   }, [def])
   const [idx, setIdx] = useState(0)
 
+  // frameMs may be one number or one per frame (e.g. a quick jump, then a long stuck landing).
   useEffect(() => {
     if (!animate || frameIndex != null || frames.length < 2 || reducedMotion()) return
-    const t = setInterval(() => setIdx((i) => (i + 1) % frames.length), def.frameMs ?? 1100)
-    return () => clearInterval(t)
-  }, [animate, frameIndex, frames.length, def])
+    const ms = Array.isArray(def.frameMs) ? def.frameMs[idx % frames.length] : (def.frameMs ?? 1100)
+    const t = setTimeout(() => setIdx((i) => (i + 1) % frames.length), ms)
+    return () => clearTimeout(t)
+  }, [animate, frameIndex, frames.length, def, idx])
 
   if (!def) return null
   const shown = frameIndex != null ? frameIndex % frames.length : idx % frames.length
 
   return (
     <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className={className} role="img" aria-label={`Illustration: ${id.replace(/-/g, ' ')}`}>
-      <rect x={16} y={FLOOR + 1} width={168} height={10} rx={5} fill="#dbe3ee" />
+      <Surface def={def} />
       <Props props={def.props} frame={frames[0]} />
       {frames.map((f, i) => (
         <g key={i} style={{ opacity: i === shown ? 1 : 0, transition: 'opacity 220ms ease' }}>

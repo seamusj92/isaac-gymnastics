@@ -1,19 +1,68 @@
-import { Dumbbell, Play } from 'lucide-react'
+import { useState } from 'react'
+import { Dumbbell, Play, Shuffle } from 'lucide-react'
 import { useProgress } from '../state/progress-context'
 import { blocks, formatMinutes, prepSegment, timing } from '../lib/routine'
 import { blocksDoneToday, focusSkills } from '../lib/progress'
 import { BlockCard, FullRoutineCard } from '../components/RoutineCards'
 import { SectionTitle } from '../components/ui'
+import TrampolineSection from '../components/TrampolineSection'
+import CustomRoutines from '../components/CustomRoutines'
+
+const MODES = [
+  { id: 'floor', label: 'Floor' },
+  { id: 'trampoline', label: 'Trampoline' },
+  { id: 'mine', label: 'My routines' },
+]
 
 export default function PracticeScreen({ onOpenSkill, play }) {
-  const { state } = useProgress()
+  const [mode, setMode] = useState('floor')
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1" role="tablist">
+        {MODES.map((m) => (
+          <button
+            key={m.id}
+            role="tab"
+            aria-selected={mode === m.id}
+            onClick={() => setMode(m.id)}
+            className={`min-h-11 rounded-xl px-2 text-sm font-extrabold transition-colors ${mode === m.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+      {mode === 'floor' && <FloorPractice onOpenSkill={onOpenSkill} play={play} />}
+      {mode === 'trampoline' && <TrampolineSection play={play} />}
+      {mode === 'mine' && <CustomRoutines play={play} />}
+    </div>
+  )
+}
+
+function FloorPractice({ onOpenSkill, play }) {
+  const { state, updateSettings } = useProgress()
   const done = blocksDoneToday(state)
   const focus = focusSkills(state)
+  const mix = !!state.settings.shuffleBlocks
 
   return (
     <div className="space-y-8">
       <section>
         <FullRoutineCard onStart={() => play.routine()} doneCount={done.size} />
+        <button
+          onClick={() => updateSettings({ shuffleBlocks: !mix })}
+          role="switch"
+          aria-checked={mix}
+          className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left shadow-sm ring-1 ring-slate-200/80"
+        >
+          <Shuffle size={20} className={mix ? 'text-indigo-600' : 'text-slate-400'} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-extrabold">Mix up the moves</span>
+            <span className="block text-xs text-slate-500">Shuffles the moves inside each block. Blocks still run 1 → 2 → 3.</span>
+          </span>
+          <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${mix ? 'bg-indigo-600' : 'bg-slate-300'}`}>
+            <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${mix ? 'left-[1.375rem]' : 'left-0.5'}`} />
+          </span>
+        </button>
         <p className="mt-3 px-1 text-xs font-medium text-slate-500">
           Each move: {timing.prestartSec}s get-ready, 20–25s active, {timing.transitionSec}s to change position. Pause or skip any time.
         </p>

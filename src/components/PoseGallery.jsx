@@ -17,9 +17,9 @@ export default function PoseGallery() {
               <MovementIllustration id={id} color="#6366f1" className="h-full w-full" />
             </div>
             {frameCount(id) > 1 && (
-              <div className="mt-2 flex justify-center gap-1">
+              <div className="mt-2 flex flex-wrap justify-center gap-1">
                 {Array.from({ length: frameCount(id) }, (_, i) => (
-                  <div key={i} className="h-14 w-14 overflow-hidden rounded-full bg-white ring-2 ring-slate-200">
+                  <div key={i} className="h-24 w-24 overflow-hidden rounded-full bg-white ring-2 ring-slate-200">
                     <MovementIllustration id={id} frameIndex={i} color="#6366f1" className="h-full w-full" />
                   </div>
                 ))}

@@ -14,11 +14,14 @@ export function createDefaultState() {
     },
     // skillId -> { status, practiceCount, lastPracticed, masteredAt, parentCheckedAt }
     skills: {},
-    // { id, date (YYYY-MM-DD), at (ISO), type: 'skill' | 'daily', skillIds: [], durationSec }
+    // { id, date (YYYY-MM-DD), at (ISO), type: 'skill'|'block'|'prep'|'trampoline'|'custom', title?, blockIds, skillIds, durationSec }
     sessions: [],
+    // { id, name, drillIds: [], createdAt, updatedAt } built on the Practice tab
+    customRoutines: [],
     settings: {
       parentPin: null,
       audioMode: 'voice', // 'voice' | 'beeps' | 'off'
+      shuffleBlocks: false, // mix up the moves inside each block (blocks stay in order)
     },
   }
 }
@@ -40,6 +43,7 @@ function migrate(raw) {
     profile: { ...base.profile, ...(raw.profile || {}) },
     skills: raw.skills && typeof raw.skills === 'object' ? raw.skills : {},
     sessions: Array.isArray(raw.sessions) ? raw.sessions : [],
+    customRoutines: Array.isArray(raw.customRoutines) ? raw.customRoutines.filter((r) => r && Array.isArray(r.drillIds)) : [],
     settings: { ...base.settings, ...(raw.settings || {}) },
   }
 }

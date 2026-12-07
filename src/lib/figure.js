@@ -57,6 +57,10 @@ export function solvePose(pose) {
       joints[k] = [x * c - y * sn, x * sn + y * c]
     }
   }
+  if (pose.mirror) {
+    // Face left instead of right (e.g. the second half of swivel hips).
+    for (const k of Object.keys(joints)) joints[k] = [-joints[k][0], joints[k][1]]
+  }
   return joints
 }
 
@@ -81,7 +85,8 @@ export function bounds(j) {
 export function placement(j, { lift = 0, maxW = 158, maxH = 122, shiftX = 0 } = {}) {
   const b = bounds(j)
   // Fill the circle: small poses scale up a little, big ones scale down to fit.
-  const s = Math.min(1.3, maxW / b.w, maxH / b.h)
+  // Airborne (lifted) poses shrink a little so the head never leaves the top of the circle.
+  const s = Math.min(1.3, maxW / b.w, maxH / b.h, (FLOOR - 10 - lift) / b.h)
   const cx = (b.minX + b.maxX) / 2
   const tx = VIEW / 2 + shiftX - cx * s
   const ty = FLOOR - lift - b.maxY * s

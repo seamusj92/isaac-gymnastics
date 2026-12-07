@@ -40,10 +40,10 @@ export default function BlockPlayer({ segments, onExit }) {
     (ph, idx) => {
       if (ph === 'prestart') return timing.prestartSec
       if (ph === 'work') return steps[idx].workSec
-      if (ph === 'transition') return transitionSecBetween(steps[idx], steps[idx + 1])
+      if (ph === 'transition') return transitionSecBetween(steps[idx], steps[idx + 1], seg.transitionSec)
       return 0
     },
-    [steps],
+    [steps, seg.transitionSec],
   )
 
   const goTo = useCallback(
@@ -61,6 +61,7 @@ export default function BlockPlayer({ segments, onExit }) {
       logged.current.add(seg.id)
       logSession({
         type: seg.kind,
+        title: seg.title,
         blockIds: seg.kind === 'block' ? [seg.id] : [],
         skillIds: seg.skillId ? [seg.skillId] : [],
         durationSec: seg.durationSec,
@@ -73,9 +74,11 @@ export default function BlockPlayer({ segments, onExit }) {
     if (phase === 'prestart') goTo('work', stepIdx)
     else if (phase === 'work') {
       if (stepIdx >= steps.length - 1) completeSegment()
+      // Some moves (the trampoline "Freeze!" stop) start straight away, with no transition.
+      else if (durationOf('transition', stepIdx) <= 0) goTo('work', stepIdx + 1)
       else goTo('transition', stepIdx)
     } else if (phase === 'transition') goTo('work', stepIdx + 1)
-  }, [phase, stepIdx, steps.length, goTo, completeSegment])
+  }, [phase, stepIdx, steps.length, goTo, completeSegment, durationOf])
 
   const back = () => {
     if (phase === 'transition') goTo('work', stepIdx)
@@ -132,9 +135,12 @@ export default function BlockPlayer({ segments, onExit }) {
     const n = steps[stepIdx + 1]
     const withSide = (x) => (x.side ? `${x.name}, ${x.side.toLowerCase()}` : x.name)
     if (phase === 'prestart') {
-      if (voiceOn) speak(`Get ready. First up: ${withSide(s)}`)
+      const check = seg.kind === 'trampoline' ? 'Safety check: one jumper, net zipped. ' : ''
+      if (voiceOn) speak(`Get ready. ${check}First up: ${withSide(s)}`)
     } else if (phase === 'work') {
       goTone()
+      // Moves with a callout (trampoline) announce themselves as they start.
+      if (voiceOn && s.callout) speak(s.callout)
     } else if (phase === 'transition') {
       finishTone()
       if (voiceOn && n) {
@@ -144,7 +150,14 @@ export default function BlockPlayer({ segments, onExit }) {
     } else if (phase === 'complete') {
       celebrateTone()
       if (voiceOn) {
-        const msg = seg.kind === 'prep' ? 'Body prep done. Great job!' : isLastSeg && segments.length > 1 ? 'Routine complete. Amazing work!' : 'Block complete. Nice work!'
+        const msg =
+          seg.kind === 'prep'
+            ? 'Body prep done. Great job!'
+            : seg.kind === 'trampoline'
+              ? 'Trampoline workout complete. Awesome control!'
+              : seg.kind === 'custom' || (isLastSeg && segments.length > 1)
+                ? 'Routine complete. Amazing work!'
+                : 'Block complete. Nice work!'
         later(() => speak(msg), 500)
       }
     }
@@ -241,7 +254,7 @@ export default function BlockPlayer({ segments, onExit }) {
 
   return (
     <div
-      className="safe-x fixed inset-0 z-50 flex flex-col text-slate-900"
+      className={`safe-x fixed inset-0 z-50 flex flex-col text-slate-900 ${seg.kind === 'trampoline' ? 'with-banner' : ''}`}
       style={{ backgroundColor: '#f8fafc', backgroundImage: `linear-gradient(180deg, ${seg.color}30 0%, #f8fafc00 55%)` }}
     >
       {/* Top bar */}
@@ -257,14 +270,8 @@ export default function BlockPlayer({ segments, onExit }) {
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white" style={{ backgroundColor: seg.color }}>
             <BlockIcon name={seg.icon} size={18} />
           </span>
-          <div className="min-w-0">
-            <div className="text-[15px] font-extrabold leading-snug [overflow-wrap:anywhere] sm:text-base">{seg.title}</div>
-            {segments.length > 1 && (
-              <div className="text-xs font-semibold text-slate-500">
-                Block {segIdx + 1} of {segments.length}
-              </div>
-            )}
-          </div>
+          {/* Max two short lines, so a long name never makes the header tall. */}
+          <div className="line-clamp-2 min-w-0 text-sm font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-[15px]">{seg.title}</div>
         </div>
         <AudioToggle mode={audioMode} onClick={cycleAudio} />
       </div>
@@ -277,8 +284,13 @@ export default function BlockPlayer({ segments, onExit }) {
         </div>
       )}
 
-      {/* Step progress */}
-      <div className="mx-auto mt-3 flex w-full max-w-5xl shrink-0 gap-1.5 px-4">
+      {/* Step progress (with "Block X/Y" on the same row) */}
+      <div className="mx-auto mt-2.5 flex w-full max-w-5xl shrink-0 items-center gap-1.5 px-4">
+        {segments.length > 1 && (
+          <span className="mr-1 shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
+            Block {segIdx + 1}/{segments.length}
+          </span>
+        )}
         {steps.map((s, i) => {
           const done = phase === 'complete' || i < stepIdx || (i === stepIdx && phase === 'transition')
           const active = i === stepIdx && phase === 'work'
@@ -292,6 +304,8 @@ export default function BlockPlayer({ segments, onExit }) {
           )
         })}
       </div>
+
+      {seg.kind === 'trampoline' && phase !== 'complete' && <TrampolineBanner />}
 
       {phase === 'complete' ? (
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -358,6 +372,18 @@ export default function BlockPlayer({ segments, onExit }) {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+// Always on screen during trampoline workouts.
+function TrampolineBanner() {
+  return (
+    <div className="mx-auto mt-2 w-full max-w-5xl shrink-0 px-4">
+      <div className="flex items-center gap-2 rounded-xl bg-amber-100 px-3 py-1.5 text-[12px] font-bold leading-snug text-amber-900 ring-1 ring-amber-300/60 sm:text-[13px]">
+        <ShieldAlert size={15} className="shrink-0" />
+        <span>One jumper at a time • Enclosure net zipped • Dry mat • Upright &amp; seat/knee control only</span>
+      </div>
     </div>
   )
 }
@@ -491,7 +517,13 @@ function CompleteView({ seg, isLastSeg, count, next, onNext, onDone }) {
           <Trophy size={48} />
         </div>
         <h2 className="mt-5 text-3xl font-black leading-tight">
-          {seg.kind === 'prep' ? 'Body prep done!' : isLastSeg && count > 1 ? 'Routine complete!' : 'Block complete!'}
+          {seg.kind === 'prep'
+            ? 'Body prep done!'
+            : seg.kind === 'trampoline'
+              ? 'Workout complete!'
+              : seg.kind === 'custom' || (isLastSeg && count > 1)
+                ? 'Routine complete!'
+                : 'Block complete!'}
         </h2>
         <p className="mt-2 leading-relaxed text-slate-600">
           {seg.steps.length} movements · {formatMinutes(seg.durationSec)} · added to today&apos;s streak 🔥

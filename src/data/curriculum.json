@@ -450,6 +450,175 @@
         "Lift the chest",
         "Breathe out slowly"
       ]
+    },
+    "tramp-straight-bounce": {
+      "name": "Straight Bounces",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Small, controlled bounces in the middle of the bed. Body tall, arms swing up together.",
+      "cue": "Tall like a pencil.",
+      "cues": [
+        "Stay in the middle",
+        "Arms swing up together",
+        "Small and controlled"
+      ],
+      "callout": "Straight bounces. Stay in the middle!",
+      "safety": "Keep bounces low and controlled; height is not the goal."
+    },
+    "tramp-center-bounces": {
+      "name": "10-Bounce Centre Challenge",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Count 10 bounces out loud, landing on the middle cross every time.",
+      "cue": "Land on the cross!",
+      "cues": [
+        "Count out loud",
+        "Feet land on the centre",
+        "Eyes on the far edge of the net"
+      ],
+      "callout": "Ten bounces on the centre cross. Count them out loud!",
+      "safety": "Stop and reset if you drift toward the edge."
+    },
+    "tramp-motorcycle-stop": {
+      "name": "Motorcycle Stop (Freeze!)",
+      "type": "trampoline",
+      "durationSec": 5,
+      "description": "Bend knees as you land to kill the bounce, arms forward like handlebars, and freeze.",
+      "cue": "Land, bend, freeze!",
+      "cues": [
+        "Knees bend to soak up the bounce",
+        "Arms forward like handlebars",
+        "Freeze like a statue"
+      ],
+      "callout": "Freeze! Motorcycle stop!",
+      "safety": "This is the safety brake: use it any time you feel out of control.",
+      "instant": true
+    },
+    "tramp-tuck-jump": {
+      "name": "Tuck Jumps",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Bounce up, pull knees to chest for a moment, then open out before landing.",
+      "cue": "Knees up, then open!",
+      "cues": [
+        "Knees to chest at the top",
+        "Open out before you land",
+        "Land on both feet"
+      ],
+      "callout": "Tuck jumps! Knees up, then open out.",
+      "safety": "Always open out of the tuck before landing."
+    },
+    "tramp-straddle-jump": {
+      "name": "Straddle Jumps",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "At the top of the bounce, legs open wide in a V, then close before landing.",
+      "cue": "Open wide, close to land.",
+      "cues": [
+        "Legs open at the top",
+        "Toes pointed",
+        "Feet together to land"
+      ],
+      "callout": "Straddle jumps! Open wide, close to land.",
+      "safety": "Close legs together before landing."
+    },
+    "tramp-pike-jump": {
+      "name": "Pike Jumps",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "At the top, lift straight legs forward and reach toward toes, then straighten to land.",
+      "cue": "Legs up, reach, then tall.",
+      "cues": [
+        "Straight legs forward",
+        "Reach toward toes",
+        "Straighten before landing"
+      ],
+      "callout": "Pike jumps! Reach for your toes.",
+      "safety": "Stand tall again before landing."
+    },
+    "tramp-star-jump": {
+      "name": "Star Jumps",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "At the top, arms and legs open into a star, then close before landing.",
+      "cue": "Big star in the air!",
+      "cues": [
+        "Arms and legs wide at the top",
+        "Tight tummy",
+        "Close up to land"
+      ],
+      "callout": "Star jumps! Big star in the air.",
+      "safety": "Close arms and legs before landing."
+    },
+    "tramp-half-turn": {
+      "name": "Half Turn Jumps (180°)",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Bounce and turn upright to face the other way, then land facing the back.",
+      "cue": "Turn tall, look, land.",
+      "cues": [
+        "Stay upright and tall",
+        "Arms help the turn",
+        "Look where you will land"
+      ],
+      "callout": "Half turns! Stay tall and turn.",
+      "safety": "Upright turns only. Turn on the way up, not on the way down."
+    },
+    "tramp-full-turn": {
+      "name": "Full Turn Jumps (360°)",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Bounce and turn all the way round upright to face the front again.",
+      "cue": "All the way round, tall.",
+      "cues": [
+        "Tall straight body",
+        "Arms pull in to turn",
+        "Spot the front of the net"
+      ],
+      "callout": "Full turns! All the way round.",
+      "safety": "Only after half turns feel easy. Stop with a motorcycle stop if dizzy."
+    },
+    "tramp-seat-drop": {
+      "name": "Seat Drops",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Land sitting with legs straight out, hands flat by your hips, then push back up to standing.",
+      "cue": "Sit, push, stand!",
+      "cues": [
+        "Legs straight and together",
+        "Hands flat by hips, fingers forward",
+        "Push up to stand"
+      ],
+      "callout": "Seat drops! Hands by your hips.",
+      "safety": "Land on your bottom with hands beside your hips, fingers pointing to your toes."
+    },
+    "tramp-knee-drop": {
+      "name": "Knee Drops",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Land kneeling tall, on knees and shins together, then bounce back up to your feet.",
+      "cue": "Tall knees, back up!",
+      "cues": [
+        "Knees and shins land together",
+        "Back straight and tall",
+        "Arms swing up to stand"
+      ],
+      "callout": "Knee drops! Kneel tall.",
+      "safety": "Land on knees and shins at the same time with a straight back."
+    },
+    "tramp-swivel-hips": {
+      "name": "Swivel Hips",
+      "type": "trampoline",
+      "durationSec": 20,
+      "description": "Seat drop, bounce up and twist upright to face the other way, then seat drop again.",
+      "cue": "Sit, twist up, sit!",
+      "cues": [
+        "Seat drop first",
+        "Twist while sitting up tall",
+        "Land in a seat drop facing back"
+      ],
+      "callout": "Swivel hips! Sit, twist, sit.",
+      "safety": "Only after seat drops are easy. The twist happens upright, never upside down."
     }
   },
   "sessionTemplate": {
@@ -1636,7 +1805,8 @@
         "wrist-circles",
         "cat-cow-down-dog",
         "calf-bounces"
-      ]
+      ],
+      "pinFirst": true
     },
     {
       "id": "core",
@@ -1670,5 +1840,273 @@
         "shoulder-opener"
       ]
     }
-  ]
+  ],
+  "trampoline": {
+    "safety": [
+      "One jumper at a time",
+      "Enclosure net zipped",
+      "Dry mat, no shoes or toys",
+      "Upright jumps, seat and knee drops only"
+    ],
+    "note": "Strictly no flips, somersaults or anything upside down. A grown-up should watch every session.",
+    "workouts": [
+      {
+        "id": "tramp-ninja",
+        "title": "Ninja Laser Landing",
+        "short": "Ninja Landing",
+        "icon": "Zap",
+        "color": "#ef4444",
+        "description": "Jump, then FREEZE! Stick a dead-stop motorcycle landing after every move, like dodging lasers.",
+        "drills": [
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-tuck-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-star-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-pike-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-straddle-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-half-turn",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          }
+        ]
+      },
+      {
+        "id": "tramp-combo",
+        "title": "Combo Chain Builder",
+        "short": "Combo Chain",
+        "icon": "Link",
+        "color": "#8b5cf6",
+        "description": "Link seat drops, knee drops and swivel hips into a chain, with upright turns in between.",
+        "drills": [
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-seat-drop",
+            "sec": 20
+          },
+          {
+            "id": "tramp-knee-drop",
+            "sec": 20
+          },
+          {
+            "id": "tramp-swivel-hips",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 15
+          },
+          {
+            "id": "tramp-half-turn",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-seat-drop",
+            "sec": 15
+          },
+          {
+            "id": "tramp-knee-drop",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          }
+        ]
+      },
+      {
+        "id": "tramp-rhythm",
+        "title": "Cardio Rhythm & Balance",
+        "short": "Rhythm",
+        "icon": "Music",
+        "color": "#0ea5e9",
+        "description": "Keep a steady bounce rhythm, mix in shapes and turns, and hold your balance on every stop.",
+        "drills": [
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 25
+          },
+          {
+            "id": "tramp-star-jump",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-tuck-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-full-turn",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-pike-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-straddle-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-straight-bounce",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          }
+        ]
+      },
+      {
+        "id": "tramp-precision",
+        "title": "10-Bounce Precision Challenge",
+        "short": "Precision",
+        "icon": "Target",
+        "color": "#f59e0b",
+        "description": "Ten bounces on the centre cross, then shapes and turns without drifting. Accuracy beats height!",
+        "drills": [
+          {
+            "id": "tramp-center-bounces",
+            "sec": 25
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-tuck-jump",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-center-bounces",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-half-turn",
+            "sec": 20
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-pike-jump",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          },
+          {
+            "id": "tramp-seat-drop",
+            "sec": 15
+          },
+          {
+            "id": "tramp-motorcycle-stop",
+            "sec": 5
+          }
+        ]
+      }
+    ],
+    "shufflePool": [
+      "tramp-straight-bounce",
+      "tramp-tuck-jump",
+      "tramp-straddle-jump",
+      "tramp-pike-jump",
+      "tramp-star-jump",
+      "tramp-half-turn",
+      "tramp-full-turn",
+      "tramp-seat-drop",
+      "tramp-knee-drop",
+      "tramp-swivel-hips"
+    ],
+    "transitionSec": 8
+  }
 }

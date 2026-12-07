@@ -36,6 +36,12 @@ Step 2 added: `components/BlockPlayer.jsx` (guided timer: get-ready → move →
 
 Movement visuals: `components/MovementIllustration.jsx` draws each drill from `data/poses.js` (angle-based poses, solved by `lib/figure.js`, with arrows and multi-frame motion). Add `"videoSrc": "/videos/<drill-id>.mp4"` to a drill in curriculum.json (file in `public/videos/`) and the player shows that looping video instead, falling back to the drawing if it fails. Open the app at `/#poses` to see every drawing.
 
+Trampoline, shuffle and custom routines: the Practice tab has Floor | Trampoline | My routines.
+- `components/TrampolineSection.jsx`: 4-item safety check (must be ticked before Start unlocks), 4 workouts, Shuffle Trampoline Challenge. Player shows a persistent safety banner for `kind: 'trampoline'` segments.
+- `components/CustomRoutines.jsx`: routine builder (floor drills only, grouped by type), Randomize (warm-ups stay first, cool-downs last), random lineup.
+- `lib/routine.js`: `trampolineSegment`, `shuffleTrampolineSegment` (~3 min, motorcycle stop after every 1–2 moves), `customSegment`, `randomizeLineup`, `randomLineup`, and `blockSegment(id, { shuffle })` for "Mix up the moves" (moves shuffle inside a block, block order never changes, `pinFirst` keeps the first move first).
+- Drills with `"instant": true` (the motorcycle stop) start with no transition; drills with `"callout"` are spoken as they start.
+
 Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
 
 ## curriculum.json schema
@@ -49,7 +55,7 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   "phases": [{ "id": "p1", "order": 1, "title", "months": [1, 6], "emoji", "color": "#hex", "goal" }],
   "drills": {                                    // keyed by drill id, reused across skills
     "<drillId>": {
-      "name", "type": "warmup" | "mobility" | "activation" | "cooldown",
+      "name", "type": "warmup" | "mobility" | "activation" | "cooldown" | "trampoline",
       "durationSec"?: number, "reps"?: number,   // one of the two
       "description", "cue"
     }
@@ -61,6 +67,13 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   }],
   // drills may also carry "sides": true (played left then right), "cues": ["short cue"],
   // and "videoSrc": "/videos/<id>.mp4" (optional looping demo; the SVG pose is the fallback)
+  // drills may also carry "callout": "spoken at start", "instant": true (no transition before it), "safety": "string"
+  "trampoline": {                                // upright only: no flips, somersaults or inversions
+    "safety": ["string"], "note": "string", "transitionSec": 8,
+    "workouts": [{ "id", "title", "short", "icon", "color", "description", "drills": [{ "id": "<drillId>", "sec": 15 }] }],
+    "shufflePool": ["<drillId>"]                 // moves the Shuffle Challenge picks from
+  },
+  // blocks may set "pinFirst": true so "Mix up the moves" keeps their first move first
   "sessionTemplate": {
     "generalWarmup": ["<drillId>"], "cooldown": ["<drillId>"],
     "focusSkillCount": 3, "targetMinutes": [10, 15]
@@ -83,8 +96,9 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   "schemaVersion": 1,
   "profile": { "name", "age", "startDate": "YYYY-MM-DD" },
   "skills": { "<skillId>": { "status": "not_started|learning|practicing|mastered", "practiceCount", "lastPracticed", "masteredAt" } },
-  "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|daily", "skillIds": [], "durationSec" }],
-  "settings": { "parentPin": null }
+  "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|block|prep|trampoline|custom", "title"?, "blockIds": [], "skillIds": [], "durationSec" }],
+  "customRoutines": [{ "id", "name", "drillIds": [], "createdAt", "updatedAt" }],
+  "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false }
 }
 ```
 Export wraps this as `{ app: "isaac-gymnastics", exportedAt, data }`.

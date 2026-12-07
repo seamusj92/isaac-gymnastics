@@ -9,9 +9,10 @@ import HomeScreen from './screens/HomeScreen'
 import RoadmapScreen from './screens/RoadmapScreen'
 import PracticeScreen from './screens/PracticeScreen'
 import MeScreen from './screens/MeScreen'
-import { prepSegment, routineSegments } from './lib/routine'
+import { customSegment, prepSegment, routineSegments, shuffleTrampolineSegment, trampolineSegment } from './lib/routine'
 import { unlockAudio } from './lib/cues'
 import PoseGallery from './components/PoseGallery'
+import { useProgress } from './state/progress-context'
 
 export default function App() {
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#poses')) return <PoseGallery />
@@ -23,6 +24,7 @@ export default function App() {
 }
 
 function Shell() {
+  const { state } = useProgress()
   const [tab, setTab] = useState('home')
   const [skillId, setSkillId] = useState(null)
   const [player, setPlayer] = useState(null) // { key, segments }
@@ -38,15 +40,17 @@ function Shell() {
   }
 
   // Called directly from tap handlers so iOS unlocks audio for the beeps.
+  const start = (segments) => {
+    unlockAudio()
+    setPlayer({ key: Date.now(), segments })
+  }
   const play = {
-    routine: (blockIds) => {
-      unlockAudio()
-      setPlayer({ key: Date.now(), segments: routineSegments(blockIds) })
-    },
-    prep: (id) => {
-      unlockAudio()
-      setPlayer({ key: Date.now(), segments: [prepSegment(id)] })
-    },
+    // "Mix up the moves" shuffles inside each block; blocks always stay in 1 → 2 → 3 order.
+    routine: (blockIds) => start(routineSegments(blockIds, { shuffle: !!state.settings.shuffleBlocks })),
+    prep: (id) => start([prepSegment(id)]),
+    trampoline: (id) => start([trampolineSegment(id)]),
+    trampolineShuffle: () => start([shuffleTrampolineSegment()]),
+    custom: (routine) => start([customSegment(routine)]),
   }
 
   return (
