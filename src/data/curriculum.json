@@ -1,0 +1,1674 @@
+{
+  "version": 1,
+  "title": "Isaac's Gymnastics Roadmap",
+  "ageRange": [
+    8,
+    10
+  ],
+  "disclaimer": "These are educational movement standards for home floor practice on a soft mat with a grown-up nearby. They are not coaching or medical advice. Pain is a stop signal, never a challenge.",
+  "belts": [
+    {
+      "id": "white",
+      "name": "White Belt",
+      "color": "#e2e8f0",
+      "afterPhase": 0
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow Belt",
+      "color": "#facc15",
+      "afterPhase": 1
+    },
+    {
+      "id": "green",
+      "name": "Green Belt",
+      "color": "#22c55e",
+      "afterPhase": 2
+    },
+    {
+      "id": "blue",
+      "name": "Blue Belt",
+      "color": "#3b82f6",
+      "afterPhase": 3
+    },
+    {
+      "id": "gold",
+      "name": "Gold Belt",
+      "color": "#f59e0b",
+      "afterPhase": 4
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "order": 1,
+      "title": "Shapes & Strong Body",
+      "months": [
+        1,
+        6
+      ],
+      "emoji": "⭐",
+      "color": "#facc15",
+      "goal": "Hold the six core gymnastics shapes with a tight body, support your own weight, and land safely every time."
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "title": "Rolls, Walks & Jumps",
+      "months": [
+        7,
+        12
+      ],
+      "emoji": "🌀",
+      "color": "#22c55e",
+      "goal": "Roll smoothly, travel on hands and feet with control, and stick every jump landing."
+    },
+    {
+      "id": "p3",
+      "order": 3,
+      "title": "Upside-Down Builders",
+      "months": [
+        13,
+        18
+      ],
+      "emoji": "🤸",
+      "color": "#3b82f6",
+      "goal": "Build strong straight-arm support, early inversions and cartwheel building blocks, then link 3–4 skills together."
+    },
+    {
+      "id": "p4",
+      "order": 4,
+      "title": "Clean Skills & Routines",
+      "months": [
+        19,
+        24
+      ],
+      "emoji": "🏆",
+      "color": "#f59e0b",
+      "goal": "Hold controlled inversions with safe exits, show clean cartwheels, build bridge mobility, and perform linked mini-routines."
+    }
+  ],
+  "drills": {
+    "jog-in-place": {
+      "name": "Jog in Place",
+      "type": "warmup",
+      "durationSec": 25,
+      "description": "Light jog on the spot, arms swinging naturally.",
+      "cue": "Quiet feet, like a ninja.",
+      "cues": [
+        "Quiet feet",
+        "Arms swing",
+        "Breathe easy"
+      ]
+    },
+    "jumping-jacks": {
+      "name": "Jumping Jacks",
+      "type": "warmup",
+      "durationSec": 30,
+      "description": "Classic jacks to raise body temperature.",
+      "cue": "Soft knees when you land."
+    },
+    "arm-circles": {
+      "name": "Arm Circles",
+      "type": "warmup",
+      "durationSec": 20,
+      "description": "Small to big circles forwards, then backwards.",
+      "cue": "Make the circles bigger each time.",
+      "cues": [
+        "Arms long and straight",
+        "Small circles to big",
+        "Forwards, then backwards"
+      ]
+    },
+    "shoulder-shrugs": {
+      "name": "Shoulder Shrugs & Rolls",
+      "type": "warmup",
+      "durationSec": 20,
+      "description": "Lift shoulders to ears, roll them back and down.",
+      "cue": "Slow and smooth."
+    },
+    "wrist-prep": {
+      "name": "Wrist Prep",
+      "type": "mobility",
+      "durationSec": 45,
+      "description": "On hands and knees: rock gently forward and back with palms flat, then fingers pointing toward knees, then backs of hands.",
+      "cue": "Gentle rocks only, no bouncing."
+    },
+    "wrist-circles": {
+      "name": "Wrist Circles",
+      "type": "warmup",
+      "durationSec": 20,
+      "description": "Interlace fingers and roll wrists in circles both ways.",
+      "cue": "Draw circles with your knuckles.",
+      "cues": [
+        "Fingers laced together",
+        "Roll both ways",
+        "Slow and smooth"
+      ]
+    },
+    "cat-cow": {
+      "name": "Cat–Cow",
+      "type": "mobility",
+      "durationSec": 30,
+      "description": "On hands and knees, round the back up like a cat, then let the tummy sink like a cow.",
+      "cue": "Move with your breath."
+    },
+    "ankle-hops": {
+      "name": "Ankle Hops",
+      "type": "activation",
+      "durationSec": 20,
+      "description": "Small quick hops on the balls of the feet with straight-ish legs.",
+      "cue": "Bouncy like a spring."
+    },
+    "calf-raises": {
+      "name": "Calf Raises",
+      "type": "activation",
+      "reps": 12,
+      "description": "Rise onto tiptoes and lower slowly.",
+      "cue": "Tall like a pencil."
+    },
+    "squat-hold": {
+      "name": "Squat Hold",
+      "type": "activation",
+      "durationSec": 20,
+      "description": "Sit low in a squat with heels down and chest up.",
+      "cue": "Knees point the same way as toes."
+    },
+    "hip-circles": {
+      "name": "Hip Circles",
+      "type": "mobility",
+      "durationSec": 20,
+      "description": "Hands on hips, draw big circles with your hips both ways.",
+      "cue": "Hula-hoop hips."
+    },
+    "leg-swings": {
+      "name": "Leg Swings",
+      "type": "mobility",
+      "reps": 8,
+      "description": "Hold a wall, swing one leg forward and back, then side to side. Switch legs.",
+      "cue": "Controlled swings, standing tall."
+    },
+    "pike-stretch": {
+      "name": "Pike Stretch",
+      "type": "mobility",
+      "durationSec": 30,
+      "description": "Sit with legs together and straight, reach toward toes.",
+      "cue": "Chest toward knees, not nose toward knees."
+    },
+    "straddle-stretch": {
+      "name": "Straddle Stretch",
+      "type": "mobility",
+      "durationSec": 30,
+      "description": "Sit with legs wide and straight, walk hands forward.",
+      "cue": "Kneecaps point to the ceiling."
+    },
+    "butterfly-stretch": {
+      "name": "Butterfly Stretch",
+      "type": "cooldown",
+      "durationSec": 30,
+      "description": "Soles of feet together, knees drop out, sit tall.",
+      "cue": "Flap gently, then rest."
+    },
+    "lunge-stretch": {
+      "name": "Lunge Stretch",
+      "type": "mobility",
+      "durationSec": 20,
+      "description": "Low lunge with back knee on the mat, hips sink forward. Both sides.",
+      "cue": "Tall chest, tummy tight."
+    },
+    "hollow-rocks": {
+      "name": "Hollow Rocks",
+      "type": "activation",
+      "reps": 8,
+      "description": "From a dish shape, rock gently head to toe.",
+      "cue": "Stay a banana, don't fold."
+    },
+    "superman-pulses": {
+      "name": "Superman Pulses",
+      "type": "activation",
+      "reps": 8,
+      "description": "Lying on tummy, lift arms and legs a little and pulse.",
+      "cue": "Look at the floor, long neck."
+    },
+    "plank-shoulder-taps": {
+      "name": "Plank Shoulder Taps",
+      "type": "activation",
+      "reps": 10,
+      "description": "In a high plank, tap opposite shoulder slowly, keep hips still.",
+      "cue": "Hips stay quiet as a mouse."
+    },
+    "shoulder-push": {
+      "name": "Shoulder Push-Aways",
+      "type": "activation",
+      "reps": 10,
+      "description": "In a plank or down-dog, push the floor away so shoulders reach to ears, then relax.",
+      "cue": "Push the floor away."
+    },
+    "wall-angels": {
+      "name": "Wall Angels",
+      "type": "mobility",
+      "reps": 8,
+      "description": "Back against a wall, slide arms up and down like a snow angel.",
+      "cue": "Ribs stay tucked in."
+    },
+    "puppy-stretch": {
+      "name": "Puppy Stretch",
+      "type": "mobility",
+      "durationSec": 30,
+      "description": "From hands and knees, walk hands forward and let chest sink toward the mat, hips stay over knees.",
+      "cue": "Melt your chest down gently."
+    },
+    "seal-stretch": {
+      "name": "Seal Stretch",
+      "type": "mobility",
+      "durationSec": 20,
+      "description": "Lying on tummy, press up on forearms or hands gently, hips stay down.",
+      "cue": "Only go as far as feels easy."
+    },
+    "glute-bridge": {
+      "name": "Glute Bridge",
+      "type": "activation",
+      "reps": 10,
+      "description": "Lying on back, knees bent, lift hips up and squeeze, lower slowly.",
+      "cue": "Squeeze like you're holding a coin."
+    },
+    "chin-tuck": {
+      "name": "Chin Tuck Practice",
+      "type": "activation",
+      "reps": 6,
+      "description": "Sitting tall, tuck chin to chest like holding an orange under it.",
+      "cue": "Hold the orange!"
+    },
+    "neck-tilts": {
+      "name": "Gentle Neck Tilts",
+      "type": "mobility",
+      "durationSec": 20,
+      "description": "Slowly tilt ear toward shoulder, each side. No full circles.",
+      "cue": "Slow and gentle."
+    },
+    "tuck-rocks": {
+      "name": "Tuck Rocks",
+      "type": "activation",
+      "reps": 6,
+      "description": "Hug knees in a tight ball and rock back and forth on a rounded back.",
+      "cue": "Round back like a rocking chair."
+    },
+    "bear-plank": {
+      "name": "Bear Plank Hold",
+      "type": "activation",
+      "durationSec": 15,
+      "description": "On hands and toes with knees hovering just off the mat.",
+      "cue": "Flat back, like a table."
+    },
+    "line-hops": {
+      "name": "Side Line Hops",
+      "type": "activation",
+      "reps": 10,
+      "description": "Hop side to side over a line with both feet.",
+      "cue": "Light and quick."
+    },
+    "childs-pose": {
+      "name": "Child's Pose",
+      "type": "cooldown",
+      "durationSec": 30,
+      "description": "Kneel, sit back on heels and reach arms forward on the mat.",
+      "cue": "Slow breaths."
+    },
+    "belly-breaths": {
+      "name": "Belly Breaths",
+      "type": "cooldown",
+      "durationSec": 30,
+      "description": "Lie on back, hand on tummy, breathe in for 4 and out for 4.",
+      "cue": "Fill up the balloon, let it out."
+    },
+    "figure-four": {
+      "name": "Figure-Four Stretch",
+      "type": "cooldown",
+      "durationSec": 20,
+      "description": "Lying on back, cross ankle over knee and gently pull legs in. Both sides.",
+      "cue": "Relax your shoulders."
+    },
+    "cat-cow-down-dog": {
+      "name": "Cat–Cow to Downward Dog",
+      "type": "mobility",
+      "durationSec": 25,
+      "description": "Two cat–cows on hands and knees, then tuck toes and push hips up into downward dog. Repeat.",
+      "cue": "Round, arch, then push hips to the sky.",
+      "cues": [
+        "Hands flat, fingers spread",
+        "Push the floor away in down dog",
+        "Move with your breath"
+      ]
+    },
+    "calf-bounces": {
+      "name": "Ankle Hops & Calf Bounces",
+      "type": "activation",
+      "durationSec": 20,
+      "description": "Light quick bounces on the balls of the feet, then tiny hops.",
+      "cue": "Bouncy like a spring.",
+      "cues": [
+        "Quiet feet",
+        "Knees soft",
+        "Stay tall"
+      ]
+    },
+    "coconut-rock": {
+      "name": "Coconut Rock / Dish Hold",
+      "type": "activation",
+      "durationSec": 25,
+      "description": "Hug knees in a small ball and rock (coconut), then stretch out into a dish and hold.",
+      "cue": "Round back to rock, tight banana to hold.",
+      "cues": [
+        "Chin tucked",
+        "Lower back on the mat in the dish",
+        "Bend knees if the back lifts"
+      ]
+    },
+    "quadruped-pulses": {
+      "name": "Quadruped Pulses",
+      "type": "activation",
+      "durationSec": 20,
+      "sides": true,
+      "description": "On hands and knees, reach one arm forward and the opposite leg back, pulse gently, keep hips level.",
+      "cue": "Long arm, long leg, still table.",
+      "cues": [
+        "Back flat like a table",
+        "Hips stay level",
+        "Reach long, not high"
+      ]
+    },
+    "front-support-prep": {
+      "name": "Front Support / Knee Push-Up Prep",
+      "type": "activation",
+      "durationSec": 25,
+      "description": "Hold a straight-arm plank. If it gets wobbly, drop to knees and do slow knee push-ups.",
+      "cue": "Push the floor away.",
+      "cues": [
+        "Hands under shoulders",
+        "Straight body, no sag",
+        "Knees down any time you need"
+      ]
+    },
+    "landing-stance": {
+      "name": "Controlled Landing Stance",
+      "type": "activation",
+      "durationSec": 20,
+      "description": "Small hop, land in motorcycle stance, freeze for 2 seconds, stand and repeat.",
+      "cue": "Land, bend, freeze!",
+      "cues": [
+        "Knees over toes",
+        "Arms forward like handlebars",
+        "Freeze like a statue"
+      ]
+    },
+    "seated-hamstring": {
+      "name": "Seated Hamstring Stretch",
+      "type": "cooldown",
+      "durationSec": 25,
+      "sides": true,
+      "description": "Sit with one leg straight and the other bent. Reach gently toward the straight leg's toes.",
+      "cue": "Chest toward knee, slow breaths.",
+      "cues": [
+        "Straight knee, relaxed toes",
+        "Reach, don't bounce",
+        "Easy stretch feeling only"
+      ]
+    },
+    "adductor-lean": {
+      "name": "Adductor Stretch with Forward Lean",
+      "type": "cooldown",
+      "durationSec": 25,
+      "description": "Sit in a comfortable straddle, hands on the floor in front, lean forward a little.",
+      "cue": "Kneecaps up, lean gently.",
+      "cues": [
+        "Tall back",
+        "Kneecaps point up",
+        "Lean only as far as comfortable"
+      ]
+    },
+    "prone-quad": {
+      "name": "Prone Quad Stretch",
+      "type": "cooldown",
+      "durationSec": 25,
+      "sides": true,
+      "description": "Lie on your tummy, bend one knee and hold the ankle, bringing the heel gently toward your bottom.",
+      "cue": "Hips stay on the mat.",
+      "cues": [
+        "Forehead resting on the other hand",
+        "Hips glued down",
+        "Gentle pull only"
+      ]
+    },
+    "shoulder-opener": {
+      "name": "Shoulder & Chest Opener",
+      "type": "cooldown",
+      "durationSec": 25,
+      "description": "Clasp hands behind your back (or hold a towel), squeeze shoulder blades and lift the chest.",
+      "cue": "Proud chest, slow breaths.",
+      "cues": [
+        "Shoulders down from ears",
+        "Lift the chest",
+        "Breathe out slowly"
+      ]
+    }
+  },
+  "sessionTemplate": {
+    "generalWarmup": [
+      "jog-in-place",
+      "jumping-jacks",
+      "arm-circles",
+      "wrist-prep",
+      "cat-cow",
+      "ankle-hops"
+    ],
+    "cooldown": [
+      "butterfly-stretch",
+      "pike-stretch",
+      "childs-pose",
+      "belly-breaths"
+    ],
+    "focusSkillCount": 3,
+    "targetMinutes": [
+      10,
+      15
+    ]
+  },
+  "skills": [
+    {
+      "id": "dish-hold",
+      "phaseId": "p1",
+      "order": 1,
+      "name": "Dish (Hollow) Hold",
+      "category": "shapes",
+      "emoji": "🍌",
+      "summary": "The most important gymnastics shape: a tight banana on your back.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Hold 20 seconds with lower back pressed into the mat",
+        "Arms by ears and legs straight with pointed toes",
+        "Can do it 3 times in a row with good form"
+      ],
+      "formCues": [
+        "Lower back glued to the floor",
+        "Arms squeeze your ears",
+        "Toes pointed like a ballerina",
+        "Look at your toes"
+      ],
+      "safetyNotes": [
+        "If the lower back lifts, bend the knees or bring arms forward to make it easier."
+      ],
+      "prep": [
+        "hollow-rocks",
+        "chin-tuck",
+        "cat-cow"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "arch-hold",
+      "phaseId": "p1",
+      "order": 2,
+      "name": "Arch (Superman) Hold",
+      "category": "shapes",
+      "emoji": "🦸",
+      "summary": "The opposite of the dish: long and lifted on your tummy.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Hold 20 seconds with arms and legs lifted",
+        "Legs stay together and straight",
+        "Neck stays long, eyes on the floor"
+      ],
+      "formCues": [
+        "Reach long, not high",
+        "Squeeze your bottom",
+        "Eyes on the mat"
+      ],
+      "safetyNotes": [
+        "Lift only a little. A long body matters more than a high one."
+      ],
+      "prep": [
+        "superman-pulses",
+        "cat-cow",
+        "seal-stretch"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "tuck-hold",
+      "phaseId": "p1",
+      "order": 3,
+      "name": "Tuck Shape",
+      "category": "shapes",
+      "emoji": "🥚",
+      "summary": "A tight little ball: knees to chest, chin tucked.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Hold a tight tuck sitting balanced on bottom for 10 seconds",
+        "Chin tucked, knees hugged in",
+        "Can rock back and up to the same tuck 5 times"
+      ],
+      "formCues": [
+        "Small as a pebble",
+        "Hold the orange under your chin",
+        "Hands hug shins"
+      ],
+      "safetyNotes": [
+        "Rock on a soft mat only, and keep the chin tucked."
+      ],
+      "prep": [
+        "tuck-rocks",
+        "chin-tuck",
+        "cat-cow"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "star-shape",
+      "phaseId": "p1",
+      "order": 4,
+      "name": "Star Shape",
+      "category": "shapes",
+      "emoji": "⭐",
+      "summary": "Big and wide with a tight middle, standing or lying.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Hold a standing star for 10 seconds without wobbling",
+        "Arms and legs straight and wide",
+        "Can show a lying star with tight tummy"
+      ],
+      "formCues": [
+        "Five points: two hands, two feet, one head",
+        "Tight tummy",
+        "Straight elbows and knees"
+      ],
+      "safetyNotes": [
+        "Make sure there's space around you so arms don't hit furniture."
+      ],
+      "prep": [
+        "arm-circles",
+        "hip-circles",
+        "jumping-jacks"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "pike-sit",
+      "phaseId": "p1",
+      "order": 5,
+      "name": "Pike Sit",
+      "category": "shapes",
+      "emoji": "📐",
+      "summary": "Sit tall with legs together and straight, toes pointed.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Sit tall 15 seconds with straight legs and pointed toes",
+        "Reach forward and hold with flat back",
+        "Knees stay down on the mat"
+      ],
+      "formCues": [
+        "Sit up tall like a king",
+        "Knees kiss the floor",
+        "Point, then flex, then point"
+      ],
+      "safetyNotes": [
+        "Stretch gently. Never bounce, and never push someone else into a stretch."
+      ],
+      "prep": [
+        "pike-stretch",
+        "leg-swings",
+        "hip-circles"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "straddle-sit",
+      "phaseId": "p1",
+      "order": 6,
+      "name": "Straddle Sit",
+      "category": "shapes",
+      "emoji": "✌️",
+      "summary": "Legs wide and straight, chest tall.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Sit tall 15 seconds with legs wide and straight",
+        "Kneecaps point up to the ceiling",
+        "Walk hands forward and back with control"
+      ],
+      "formCues": [
+        "Kneecaps to the sky",
+        "Tall chest",
+        "Toes pointed"
+      ],
+      "safetyNotes": [
+        "A comfortable stretch feeling is fine; sharp or pinching feelings mean back off."
+      ],
+      "prep": [
+        "straddle-stretch",
+        "butterfly-stretch",
+        "leg-swings"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "front-support",
+      "phaseId": "p1",
+      "order": 7,
+      "name": "Front Support (Plank)",
+      "category": "supports",
+      "emoji": "🪵",
+      "summary": "Straight-arm plank: your first support skill.",
+      "prerequisites": [
+        "dish-hold"
+      ],
+      "masteryCriteria": [
+        "Hold 20 seconds on straight arms",
+        "Body straight from head to heels, no sagging hips",
+        "Shoulders pushed away from the floor"
+      ],
+      "formCues": [
+        "Push the floor away",
+        "Squeeze tummy and bottom",
+        "Hands under shoulders"
+      ],
+      "safetyNotes": [
+        "Warm up wrists first. Rest if wrists feel sore."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "plank-shoulder-taps"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "rear-support",
+      "phaseId": "p1",
+      "order": 8,
+      "name": "Rear Support (Reverse Plank)",
+      "category": "supports",
+      "emoji": "🌉",
+      "summary": "Face up, hips lifted, on straight arms.",
+      "prerequisites": [
+        "arch-hold"
+      ],
+      "masteryCriteria": [
+        "Hold 15 seconds with hips lifted level",
+        "Arms straight, fingers pointing toward feet",
+        "Toes pointed and legs together"
+      ],
+      "formCues": [
+        "Hips to the sky",
+        "Squeeze your bottom",
+        "Chin slightly tucked"
+      ],
+      "safetyNotes": [
+        "Fingers can point to the side if wrists feel uncomfortable."
+      ],
+      "prep": [
+        "wrist-prep",
+        "glute-bridge",
+        "arm-circles"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "motorcycle-landing",
+      "phaseId": "p1",
+      "order": 9,
+      "name": "Motorcycle Landing",
+      "category": "landings",
+      "emoji": "🏍️",
+      "summary": "The safe-landing stop: bent knees, arms forward like holding handlebars.",
+      "prerequisites": [],
+      "masteryCriteria": [
+        "Land 5 small jumps in a row with knees bent and no extra steps",
+        "Arms reach forward like motorcycle handlebars",
+        "Freeze for 2 seconds after each landing"
+      ],
+      "formCues": [
+        "Soft knees",
+        "Hands on the handlebars",
+        "Freeze like a statue"
+      ],
+      "safetyNotes": [
+        "Start with tiny jumps on a mat. Knees bend over toes, not inward."
+      ],
+      "prep": [
+        "ankle-hops",
+        "squat-hold",
+        "calf-raises"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "log-roll",
+      "phaseId": "p2",
+      "order": 1,
+      "name": "Log Roll",
+      "category": "rolls",
+      "emoji": "🪵",
+      "summary": "Roll sideways like a log in a tight straight shape.",
+      "prerequisites": [
+        "dish-hold"
+      ],
+      "masteryCriteria": [
+        "Roll 4 times in a straight line staying tight",
+        "Arms by ears, legs together",
+        "Roll back the other way just as straight"
+      ],
+      "formCues": [
+        "Stay a stiff log",
+        "Hips and shoulders turn together",
+        "Squeeze legs together"
+      ],
+      "safetyNotes": [
+        "Clear a long mat space with nothing at the end."
+      ],
+      "prep": [
+        "hollow-rocks",
+        "superman-pulses",
+        "arm-circles"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "egg-roll",
+      "phaseId": "p2",
+      "order": 2,
+      "name": "Egg Roll",
+      "category": "rolls",
+      "emoji": "🥚",
+      "summary": "Roll sideways in a tight tuck, like an egg.",
+      "prerequisites": [
+        "tuck-hold"
+      ],
+      "masteryCriteria": [
+        "Roll a full circle sideways and stay in tuck",
+        "Finish in the same tuck shape you started",
+        "Can go both directions"
+      ],
+      "formCues": [
+        "Small egg, don't crack!",
+        "Chin tucked",
+        "Hug your shins"
+      ],
+      "safetyNotes": [
+        "Soft mat only."
+      ],
+      "prep": [
+        "tuck-rocks",
+        "chin-tuck",
+        "cat-cow"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "rock-and-roll",
+      "phaseId": "p2",
+      "order": 3,
+      "name": "Rocking Chair to Stand",
+      "category": "rolls",
+      "emoji": "🪑",
+      "summary": "Rock back in a tuck and roll forward up to your feet.",
+      "prerequisites": [
+        "tuck-hold"
+      ],
+      "masteryCriteria": [
+        "Rock back and stand up without hands 3 times in a row",
+        "Back stays rounded the whole time",
+        "Stand finishes in motorcycle stop"
+      ],
+      "formCues": [
+        "Round back like a rocking chair",
+        "Reach arms forward to stand",
+        "Heels close to bottom"
+      ],
+      "safetyNotes": [
+        "Keep the chin tucked when rocking back so the back of the head doesn't hit the mat."
+      ],
+      "prep": [
+        "tuck-rocks",
+        "chin-tuck",
+        "squat-hold"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "forward-roll-incline",
+      "phaseId": "p2",
+      "order": 4,
+      "name": "Forward Roll Down a Slope",
+      "category": "rolls",
+      "emoji": "⛰️",
+      "summary": "Forward roll down a wedge or folded-mat slope.",
+      "prerequisites": [
+        "rock-and-roll",
+        "egg-roll"
+      ],
+      "masteryCriteria": [
+        "Roll down the slope 3 times in a straight line",
+        "Back of shoulders touch first, not the top of the head",
+        "Finish standing up in motorcycle stop"
+      ],
+      "formCues": [
+        "Look at your belly button",
+        "Hands down, bottom up, tuck and go",
+        "Stay round"
+      ],
+      "safetyNotes": [
+        "Grown-up nearby. The top of the head should never take weight; the chin tuck keeps the neck safe.",
+        "Use a firm, stable slope (a gymnastics wedge or folded thick mat)."
+      ],
+      "prep": [
+        "chin-tuck",
+        "neck-tilts",
+        "tuck-rocks",
+        "wrist-prep"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "forward-roll",
+      "phaseId": "p2",
+      "order": 5,
+      "name": "Forward Roll on Flat Mat",
+      "category": "rolls",
+      "emoji": "🔄",
+      "summary": "A smooth forward roll on the flat, standing up without hands.",
+      "prerequisites": [
+        "forward-roll-incline"
+      ],
+      "masteryCriteria": [
+        "3 rolls in a row, each in a straight line",
+        "Stand up without pushing off the floor",
+        "Finish in motorcycle stop for 2 seconds"
+      ],
+      "formCues": [
+        "Chin to chest",
+        "Push with legs, roll round",
+        "Reach forward to stand"
+      ],
+      "safetyNotes": [
+        "Grown-up nearby for the first tries. Stop if dizzy or if the neck feels uncomfortable."
+      ],
+      "prep": [
+        "chin-tuck",
+        "neck-tilts",
+        "tuck-rocks",
+        "wrist-prep"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "bear-walk",
+      "phaseId": "p2",
+      "order": 6,
+      "name": "Bear Walk",
+      "category": "locomotion",
+      "emoji": "🐻",
+      "summary": "Walk on hands and feet, hips high, legs nearly straight.",
+      "prerequisites": [
+        "front-support"
+      ],
+      "masteryCriteria": [
+        "Travel 5 metres forward and back without dropping knees",
+        "Opposite hand and foot move together",
+        "Steady, slow and controlled"
+      ],
+      "formCues": [
+        "Hips up high",
+        "Strong straight arms",
+        "Slow bear, not a racing bear"
+      ],
+      "safetyNotes": [
+        "Clear the path and warm up wrists."
+      ],
+      "prep": [
+        "wrist-prep",
+        "bear-plank",
+        "shoulder-push"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "crab-walk",
+      "phaseId": "p2",
+      "order": 7,
+      "name": "Crab Walk",
+      "category": "locomotion",
+      "emoji": "🦀",
+      "summary": "Tummy up, travel on hands and feet with hips lifted.",
+      "prerequisites": [
+        "rear-support"
+      ],
+      "masteryCriteria": [
+        "Travel 5 metres forward and back",
+        "Hips stay lifted the whole way",
+        "Can go sideways too"
+      ],
+      "formCues": [
+        "Bottom off the floor",
+        "Tummy to the sky",
+        "Little steps"
+      ],
+      "safetyNotes": [
+        "Look over a shoulder when going backwards."
+      ],
+      "prep": [
+        "wrist-prep",
+        "glute-bridge",
+        "arm-circles"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "monkey-hop",
+      "phaseId": "p2",
+      "order": 8,
+      "name": "Monkey Hop",
+      "category": "locomotion",
+      "emoji": "🐒",
+      "summary": "Hands down, hop feet sideways to land beside your hands.",
+      "prerequisites": [
+        "bear-walk"
+      ],
+      "masteryCriteria": [
+        "Hop 4 times along a line each direction",
+        "Hands land first, then feet",
+        "Arms stay straight"
+      ],
+      "formCues": [
+        "Hands, then feet",
+        "Straight arms",
+        "Look at your hands"
+      ],
+      "safetyNotes": [
+        "Small hops first. This is an early cartwheel builder."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "line-hops"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "straight-jump",
+      "phaseId": "p2",
+      "order": 9,
+      "name": "Straight Jump, Stuck",
+      "category": "jumps",
+      "emoji": "🚀",
+      "summary": "Jump tall and straight, land with a perfect stick.",
+      "prerequisites": [
+        "motorcycle-landing"
+      ],
+      "masteryCriteria": [
+        "5 jumps in a row with no extra steps on landing",
+        "Body straight and tight in the air",
+        "Arms reach up in the air and forward to land"
+      ],
+      "formCues": [
+        "Pencil in the air",
+        "Land like a feather",
+        "Stick it!"
+      ],
+      "safetyNotes": [
+        "Jump on a mat, away from furniture and low ceilings."
+      ],
+      "prep": [
+        "ankle-hops",
+        "calf-raises",
+        "squat-hold"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "tuck-star-jump",
+      "phaseId": "p2",
+      "order": 10,
+      "name": "Tuck & Star Jumps, Stuck",
+      "category": "jumps",
+      "emoji": "✨",
+      "summary": "Show a tuck or star shape in the air and stick the landing.",
+      "prerequisites": [
+        "straight-jump",
+        "star-shape"
+      ],
+      "masteryCriteria": [
+        "3 tuck jumps and 3 star jumps, all stuck",
+        "Clear shape in the air",
+        "Feet together on landing"
+      ],
+      "formCues": [
+        "Shape fast, then straighten",
+        "Feet together to land",
+        "Freeze"
+      ],
+      "safetyNotes": [
+        "Open out of the shape before landing."
+      ],
+      "prep": [
+        "ankle-hops",
+        "tuck-rocks",
+        "jumping-jacks"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "half-turn-jump",
+      "phaseId": "p2",
+      "order": 11,
+      "name": "Half-Turn Jump, Stuck",
+      "category": "jumps",
+      "emoji": "↩️",
+      "summary": "Jump and turn to face the other way, landing still.",
+      "prerequisites": [
+        "straight-jump"
+      ],
+      "masteryCriteria": [
+        "Turn a full half turn both directions",
+        "Land stuck 3 times each way",
+        "Body stays tall in the air"
+      ],
+      "formCues": [
+        "Turn with tall body, not bent",
+        "Arms help the turn",
+        "Spot the wall you'll land facing"
+      ],
+      "safetyNotes": [
+        "Lots of space around you."
+      ],
+      "prep": [
+        "ankle-hops",
+        "hip-circles",
+        "calf-raises"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "lunge-lever",
+      "phaseId": "p3",
+      "order": 1,
+      "name": "Lunge & T-Lever",
+      "category": "balance",
+      "emoji": "✝️",
+      "summary": "Strong lunge, then tip into a T shape on one leg.",
+      "prerequisites": [
+        "star-shape",
+        "straight-jump"
+      ],
+      "masteryCriteria": [
+        "Hold a lunge with arms by ears for 5 seconds",
+        "Tip to a T-lever and hold 3 seconds each leg",
+        "Return to lunge with control"
+      ],
+      "formCues": [
+        "Arms glued to ears",
+        "Body moves as one long board",
+        "Back leg straight"
+      ],
+      "safetyNotes": [
+        "Arms by ears is the start position for handstands and cartwheels: practise it a lot."
+      ],
+      "prep": [
+        "lunge-stretch",
+        "leg-swings",
+        "wall-angels"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "down-dog-push",
+      "phaseId": "p3",
+      "order": 2,
+      "name": "Straight-Arm Shoulder Push",
+      "category": "supports",
+      "emoji": "🐕",
+      "summary": "Down-dog and pike support with strong shoulders pushing tall.",
+      "prerequisites": [
+        "front-support"
+      ],
+      "masteryCriteria": [
+        "Hold a pike support (down-dog) with straight arms 20 seconds",
+        "10 slow shoulder push-aways",
+        "Ears stay between arms"
+      ],
+      "formCues": [
+        "Push the floor away",
+        "Ears between arms",
+        "Straight elbows"
+      ],
+      "safetyNotes": [
+        "Warm wrists and shoulders first."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "puppy-stretch",
+        "wall-angels"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "bunny-hop",
+      "phaseId": "p3",
+      "order": 3,
+      "name": "Bunny Hops",
+      "category": "inversions",
+      "emoji": "🐰",
+      "summary": "Hands on the floor, hop hips over shoulders with bent knees.",
+      "prerequisites": [
+        "down-dog-push",
+        "monkey-hop"
+      ],
+      "masteryCriteria": [
+        "5 hops with hips coming over shoulders",
+        "Arms stay straight",
+        "Land softly on feet each time"
+      ],
+      "formCues": [
+        "Straight arms",
+        "Hips over hands",
+        "Look at your hands"
+      ],
+      "safetyNotes": [
+        "Grown-up nearby. Mats around, no hard edges.",
+        "Low, controlled hops first."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "tuck-rocks",
+        "bear-plank"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "cartwheel-line-hop",
+      "phaseId": "p3",
+      "order": 4,
+      "name": "Cartwheel Over a Line (Bent Legs)",
+      "category": "cartwheel",
+      "emoji": "🌈",
+      "summary": "Hands on one side of a line, kick feet over to the other side.",
+      "prerequisites": [
+        "monkey-hop",
+        "lunge-lever"
+      ],
+      "masteryCriteria": [
+        "Hands-hands-foot-foot pattern 5 times",
+        "Hips lift higher than in the monkey hop",
+        "Finish in a side lunge facing the start"
+      ],
+      "formCues": [
+        "Hand, hand, foot, foot",
+        "Lift the hips",
+        "Look at your hands"
+      ],
+      "safetyNotes": [
+        "Long clear mat space. Choose the comfortable side first."
+      ],
+      "prep": [
+        "wrist-prep",
+        "line-hops",
+        "leg-swings",
+        "shoulder-push"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "wall-walk-half",
+      "phaseId": "p3",
+      "order": 5,
+      "name": "Wall Walk (Halfway)",
+      "category": "inversions",
+      "emoji": "🧱",
+      "summary": "Feet walk up the wall while hands walk in, to about 45°.",
+      "prerequisites": [
+        "down-dog-push",
+        "dish-hold"
+      ],
+      "masteryCriteria": [
+        "Walk to about 45° and hold 5 seconds",
+        "Walk back down with control",
+        "Arms straight, head between arms"
+      ],
+      "formCues": [
+        "Tummy tight like a dish",
+        "Push the floor away",
+        "Walk down slowly"
+      ],
+      "safetyNotes": [
+        "Grown-up must be present. Soft mat at the base of a solid wall.",
+        "Go only as high as you can come down with control."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "wall-angels",
+        "hollow-rocks"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "handstand-kick-low",
+      "phaseId": "p3",
+      "order": 6,
+      "name": "Low Handstand Kick (Scissor)",
+      "category": "inversions",
+      "emoji": "✂️",
+      "summary": "From a lunge, kick up to a low split-leg handstand and step down.",
+      "prerequisites": [
+        "lunge-lever",
+        "bunny-hop"
+      ],
+      "masteryCriteria": [
+        "5 kicks with straight arms and hips over hands",
+        "Step down one leg at a time back to lunge",
+        "Arms stay by ears the whole time"
+      ],
+      "formCues": [
+        "Arms by ears from start to finish",
+        "Kick, then step down",
+        "Look at your hands"
+      ],
+      "safetyNotes": [
+        "Grown-up nearby with clear space all around. Learn to step or turn out (cartwheel exit) before kicking higher."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "lunge-stretch",
+        "wall-angels"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "sequence-3",
+      "phaseId": "p3",
+      "order": 7,
+      "name": "3-Skill Sequence",
+      "category": "sequences",
+      "emoji": "🔗",
+      "summary": "Link three skills, e.g. forward roll → straight jump → stuck landing.",
+      "prerequisites": [
+        "forward-roll",
+        "straight-jump"
+      ],
+      "masteryCriteria": [
+        "Link 3 skills without stopping",
+        "Every landing stuck",
+        "Start and finish with arms up to 'present'"
+      ],
+      "formCues": [
+        "Present at start and end",
+        "Flow, don't rush",
+        "Finish with a statue"
+      ],
+      "safetyNotes": [
+        "Plan the path first so you don't run out of mat."
+      ],
+      "prep": [
+        "chin-tuck",
+        "ankle-hops",
+        "tuck-rocks"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "sequence-4",
+      "phaseId": "p3",
+      "order": 8,
+      "name": "4-Skill Sequence",
+      "category": "sequences",
+      "emoji": "🔗",
+      "summary": "Four linked skills, e.g. lunge → cartwheel-over-line → half-turn jump → forward roll.",
+      "prerequisites": [
+        "sequence-3",
+        "cartwheel-line-hop",
+        "half-turn-jump"
+      ],
+      "masteryCriteria": [
+        "Link 4 skills smoothly, 2 times in a row",
+        "Shapes clear in every skill",
+        "Stuck finish"
+      ],
+      "formCues": [
+        "Know the order before you start",
+        "Clean shapes",
+        "Breathe between skills"
+      ],
+      "safetyNotes": [
+        "Rest between attempts. Tired bodies make sloppy shapes."
+      ],
+      "prep": [
+        "wrist-prep",
+        "line-hops",
+        "ankle-hops",
+        "chin-tuck"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "handstand-wall-hold",
+      "phaseId": "p4",
+      "order": 1,
+      "name": "Chest-to-Wall Handstand Hold",
+      "category": "inversions",
+      "emoji": "🙃",
+      "summary": "Walk up the wall to a straight handstand facing the wall.",
+      "prerequisites": [
+        "wall-walk-half",
+        "handstand-kick-low"
+      ],
+      "masteryCriteria": [
+        "Hold 15 seconds with straight body",
+        "Walk down with control",
+        "Shoulders open, head between arms"
+      ],
+      "formCues": [
+        "Tall like a pencil upside down",
+        "Squeeze legs together",
+        "Push tall through shoulders"
+      ],
+      "safetyNotes": [
+        "Grown-up present. Walk down, never drop down. Stop if arms start to bend."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "wall-angels",
+        "hollow-rocks"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "handstand-exit",
+      "phaseId": "p4",
+      "order": 2,
+      "name": "Handstand Kick-Up with Safe Exit",
+      "category": "inversions",
+      "emoji": "🛟",
+      "summary": "Kick to handstand and come out safely: step down, or turn out sideways.",
+      "prerequisites": [
+        "handstand-wall-hold"
+      ],
+      "masteryCriteria": [
+        "Kick up to near-vertical 5 times and step down to lunge",
+        "Show the turn-out (cartwheel) exit on purpose both ways",
+        "Arms stay straight through the exit"
+      ],
+      "formCues": [
+        "Arms by ears",
+        "Step down, don't fall",
+        "Turn a hand to bail out"
+      ],
+      "safetyNotes": [
+        "Grown-up present. Practise the turn-out exit before trying to hold longer.",
+        "Clear space in every direction."
+      ],
+      "prep": [
+        "wrist-prep",
+        "shoulder-push",
+        "lunge-stretch",
+        "hollow-rocks"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "cartwheel-clean",
+      "phaseId": "p4",
+      "order": 3,
+      "name": "Clean Cartwheel",
+      "category": "cartwheel",
+      "emoji": "🌟",
+      "summary": "Straight legs, straight line, from lunge to lunge.",
+      "prerequisites": [
+        "cartwheel-line-hop",
+        "handstand-kick-low"
+      ],
+      "masteryCriteria": [
+        "3 cartwheels along a line with straight legs",
+        "Hands and feet land on the line",
+        "Finish in a lunge facing the start, arms up"
+      ],
+      "formCues": [
+        "Start and finish in a lunge",
+        "Straight legs like a star",
+        "Stay on the line"
+      ],
+      "safetyNotes": [
+        "Long, clear mat path."
+      ],
+      "prep": [
+        "wrist-prep",
+        "leg-swings",
+        "straddle-stretch",
+        "shoulder-push"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "cartwheel-other-side",
+      "phaseId": "p4",
+      "order": 4,
+      "name": "Cartwheel on the Other Side",
+      "category": "cartwheel",
+      "emoji": "🔁",
+      "summary": "A clean cartwheel leading with the less-comfortable side.",
+      "prerequisites": [
+        "cartwheel-clean"
+      ],
+      "masteryCriteria": [
+        "3 cartwheels on the other side with bent legs",
+        "1 with straight legs on a line",
+        "Finish in lunge"
+      ],
+      "formCues": [
+        "Same shape, mirror image",
+        "Go slow first",
+        "Look at your hands"
+      ],
+      "safetyNotes": [
+        "Start over a line with bent legs again. It's normal for the other side to feel new."
+      ],
+      "prep": [
+        "wrist-prep",
+        "leg-swings",
+        "line-hops"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "bridge",
+      "phaseId": "p4",
+      "order": 5,
+      "name": "Bridge from the Floor",
+      "category": "mobility",
+      "emoji": "🌙",
+      "summary": "Push up from your back into a bridge, then lower down slowly.",
+      "prerequisites": [
+        "arch-hold",
+        "rear-support"
+      ],
+      "masteryCriteria": [
+        "Push up with straight arms and hold 10 seconds",
+        "Lower down slowly to the head-tucked-under position, then the back",
+        "Feel the stretch in shoulders, not just the low back"
+      ],
+      "formCues": [
+        "Push shoulders over hands",
+        "Look at the floor between hands",
+        "Lower slowly, tuck chin"
+      ],
+      "safetyNotes": [
+        "Only from lying on the floor; standing backbends are coach-led skills.",
+        "Shoulders and upper back should do the bending. Stop if the low back pinches."
+      ],
+      "prep": [
+        "puppy-stretch",
+        "seal-stretch",
+        "glute-bridge",
+        "wrist-prep",
+        "wall-angels"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "bridge-rocks",
+      "phaseId": "p4",
+      "order": 6,
+      "name": "Bridge Rocks & Leg Lift",
+      "category": "mobility",
+      "emoji": "🎢",
+      "summary": "In a bridge, rock shoulders over hands and lift one leg.",
+      "prerequisites": [
+        "bridge"
+      ],
+      "masteryCriteria": [
+        "5 controlled rocks forward over hands",
+        "Lift each leg for 3 seconds without collapsing",
+        "Lower to the mat slowly"
+      ],
+      "formCues": [
+        "Shoulders over hands",
+        "Straight arms",
+        "Lift the leg long"
+      ],
+      "safetyNotes": [
+        "Grown-up nearby. Short holds and plenty of rest."
+      ],
+      "prep": [
+        "puppy-stretch",
+        "seal-stretch",
+        "glute-bridge",
+        "wrist-prep"
+      ],
+      "requiresParentCheck": true
+    },
+    {
+      "id": "routine-mini",
+      "phaseId": "p4",
+      "order": 7,
+      "name": "Mini-Routine (5 Skills)",
+      "category": "routines",
+      "emoji": "🎬",
+      "summary": "A 5-skill routine with a start pose, a turn, and a finish pose.",
+      "prerequisites": [
+        "sequence-4",
+        "cartwheel-clean"
+      ],
+      "masteryCriteria": [
+        "Perform 5 linked skills from memory",
+        "Include a roll, a jump, a balance and a cartwheel",
+        "Present at start and finish"
+      ],
+      "formCues": [
+        "Show your best shapes",
+        "Smile at the judges",
+        "Stick the end"
+      ],
+      "safetyNotes": [
+        "Walk through it slowly once before performing."
+      ],
+      "prep": [
+        "jumping-jacks",
+        "wrist-prep",
+        "chin-tuck",
+        "line-hops"
+      ],
+      "requiresParentCheck": false
+    },
+    {
+      "id": "routine-showcase",
+      "phaseId": "p4",
+      "order": 8,
+      "name": "Showcase Routine",
+      "category": "routines",
+      "emoji": "🏆",
+      "summary": "Isaac's own 6–8 skill routine, performed for family.",
+      "prerequisites": [
+        "routine-mini",
+        "handstand-exit",
+        "bridge"
+      ],
+      "masteryCriteria": [
+        "6–8 skills designed by Isaac",
+        "Includes an inversion with a safe exit",
+        "Performed cleanly twice for an audience"
+      ],
+      "formCues": [
+        "Your routine, your style",
+        "Clean shapes beat hard skills",
+        "Present, perform, finish"
+      ],
+      "safetyNotes": [
+        "Only include skills already mastered."
+      ],
+      "prep": [
+        "jumping-jacks",
+        "wrist-prep",
+        "shoulder-push",
+        "puppy-stretch"
+      ],
+      "requiresParentCheck": false
+    }
+  ],
+  "timing": {
+    "prestartSec": 5,
+    "transitionSec": 10,
+    "switchSidesSec": 5
+  },
+  "blocks": [
+    {
+      "id": "pulse",
+      "title": "Pulse & Joint Wake-Up",
+      "short": "Wake-Up",
+      "icon": "Zap",
+      "color": "#f97316",
+      "minutes": 2.5,
+      "description": "Warm muscles and wake up wrists, shoulders, spine and ankles.",
+      "safety": "Clear space around you and start gently.",
+      "drills": [
+        "jog-in-place",
+        "arm-circles",
+        "wrist-circles",
+        "cat-cow-down-dog",
+        "calf-bounces"
+      ]
+    },
+    {
+      "id": "core",
+      "title": "Shape, Core & Balance Prep",
+      "short": "Core Prep",
+      "icon": "Target",
+      "color": "#6366f1",
+      "minutes": 2.5,
+      "description": "Switch on the tight body shapes, straight-arm support and safe landings.",
+      "safety": "Soft mat under you. Quality shapes beat fast reps.",
+      "drills": [
+        "coconut-rock",
+        "quadruped-pulses",
+        "front-support-prep",
+        "landing-stance"
+      ]
+    },
+    {
+      "id": "cooldown",
+      "title": "Cool-Down & Stretch Wind-Down",
+      "short": "Cool-Down",
+      "icon": "Wind",
+      "color": "#14b8a6",
+      "minutes": 3.5,
+      "description": "Slow stretches and calm breathing to finish.",
+      "safety": "Stretch to a mild feeling, never pain. No bouncing.",
+      "drills": [
+        "seated-hamstring",
+        "adductor-lean",
+        "prone-quad",
+        "shoulder-opener"
+      ]
+    }
+  ]
+}

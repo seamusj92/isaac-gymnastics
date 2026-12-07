@@ -1,0 +1,87 @@
+# Isaac's Gymnastics: architecture
+
+## Stack
+Vite 8 + React 19, Tailwind CSS v4 (`@tailwindcss/vite`), lucide-react icons, canvas-confetti, vite-plugin-pwa (auto-updating service worker + manifest). No backend: everything is local-first in `localStorage`.
+
+## src/ layout
+```
+src/
+  main.jsx                 React entry
+  App.jsx                  Shell: header, tab screens, bottom nav, skill detail overlay, toast
+  index.css                Tailwind import + theme
+  data/
+    curriculum.json        The whole 2-year program (edit content here, not in code)
+  lib/
+    curriculum.js          Sorted phases/skills, lookups, drill helpers
+    progress.js            Derived state: status, prereqs, phase/belt, streak, focus picks
+    storage.js             Versioned localStorage blob, export/import, defaults
+    celebrate.js           Confetti for mastery and belt upgrades
+  state/
+    progress-context.js    Context + useProgress() hook
+    ProgressProvider.jsx   State, actions (setStatus, logPractice, import, reset), toasts
+  components/
+    ProfileHeader.jsx      Name, age, belt, phase, streak, mastery stats
+    BottomNav.jsx          Today / Roadmap / Practice / Me
+    SkillRow.jsx           Skill list item + StatusPill
+    SkillDetail.jsx        Status, practice log, Body Prep, mastery, cues, safety, prereqs
+    Toast.jsx
+  screens/
+    HomeScreen.jsx         Phase mission, start practice, today's focus skills
+    RoadmapScreen.jsx      4 phase accordions with progress
+    PracticeScreen.jsx     Today's plan (Step 2 turns this into the timer flow)
+    MeScreen.jsx           Profile edit, history, export/import, reset
+```
+
+Step 2 added: `components/BlockPlayer.jsx` (guided timer: get-ready → move → transition → block complete), `components/RoutineCards.jsx`, `components/BlockIcon.jsx`, `components/ui.jsx`, `lib/routine.js` (builds timed steps from blocks or a skill's prep), `lib/cues.js` (beeps + screen wake lock).
+
+Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
+
+## curriculum.json schema
+```jsonc
+{
+  "version": 1,
+  "title": "string",
+  "ageRange": [8, 10],
+  "disclaimer": "string",
+  "belts":  [{ "id", "name", "color": "#hex", "afterPhase": 0-4 }],   // earned when phases 1..N are all mastered
+  "phases": [{ "id": "p1", "order": 1, "title", "months": [1, 6], "emoji", "color": "#hex", "goal" }],
+  "drills": {                                    // keyed by drill id, reused across skills
+    "<drillId>": {
+      "name", "type": "warmup" | "mobility" | "activation" | "cooldown",
+      "durationSec"?: number, "reps"?: number,   // one of the two
+      "description", "cue"
+    }
+  },
+  "timing": { "prestartSec": 5, "transitionSec": 10, "switchSidesSec": 5 },
+  "blocks": [{                                   // guided player blocks (Step 2)
+    "id", "title", "short", "icon": "Zap|Target|Wind", "color", "minutes",
+    "description", "safety", "drills": ["<drillId>"]
+  }],
+  // drills may also carry "sides": true (played left then right) and "cues": ["short cue"]
+  "sessionTemplate": {
+    "generalWarmup": ["<drillId>"], "cooldown": ["<drillId>"],
+    "focusSkillCount": 3, "targetMinutes": [10, 15]
+  },
+  "skills": [{
+    "id", "phaseId", "order", "name", "category", "emoji", "summary",
+    "prerequisites": ["<skillId>"],
+    "masteryCriteria": ["string"],
+    "formCues": ["string"],
+    "safetyNotes": ["string"],
+    "prep": ["<drillId>"],                       // "Body Prep for This Move"
+    "requiresParentCheck": boolean               // grown-up confirms before Mastered
+  }]
+}
+```
+
+## Saved progress (localStorage `isaac-gymnastics:v1`)
+```jsonc
+{
+  "schemaVersion": 1,
+  "profile": { "name", "age", "startDate": "YYYY-MM-DD" },
+  "skills": { "<skillId>": { "status": "not_started|learning|practicing|mastered", "practiceCount", "lastPracticed", "masteredAt" } },
+  "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|daily", "skillIds": [], "durationSec" }],
+  "settings": { "parentPin": null }
+}
+```
+Export wraps this as `{ app: "isaac-gymnastics", exportedAt, data }`.
