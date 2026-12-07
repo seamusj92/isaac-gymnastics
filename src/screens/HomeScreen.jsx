@@ -6,8 +6,9 @@ import SkillRow from '../components/SkillRow'
 import { FullRoutineCard } from '../components/RoutineCards'
 import BlockIcon from '../components/BlockIcon'
 import { Card, SectionTitle } from '../components/ui'
+import MuscleMapCard from '../components/MuscleMapCard'
 
-export default function HomeScreen({ onOpenSkill, play }) {
+export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
   const { state } = useProgress()
   const phase = currentPhase(state)
   const focus = focusSkills(state)
@@ -38,6 +39,8 @@ export default function HomeScreen({ onOpenSkill, play }) {
             )
           })}
         </div>
+
+        <MuscleMapCard onOpen={onOpenMap} />
 
         <Card>
           <div className="text-xs font-bold uppercase tracking-widest text-slate-400">Phase {phase.order} mission</div>

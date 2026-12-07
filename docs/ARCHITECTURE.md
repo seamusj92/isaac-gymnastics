@@ -42,6 +42,8 @@ Trampoline, shuffle and custom routines: the Practice tab has Floor | Trampoline
 - `lib/routine.js`: `trampolineSegment`, `shuffleTrampolineSegment` (~3 min, motorcycle stop after every 1–2 moves), `customSegment`, `randomizeLineup`, `randomLineup`, and `blockSegment(id, { shuffle })` for "Mix up the moves" (moves shuffle inside a block, block order never changes, `pinFirst` keeps the first move first).
 - Drills with `"instant": true` (the motorcycle stop) start with no transition; drills with `"callout"` are spoken as they start.
 
+Stretch & Muscle Map: `components/MuscleMap.jsx` (flat front/back vector character with tappable zones), `components/MuscleExplorer.jsx` (full-screen explorer: Front/Back toggle, zone card with what the area helps with, 1–2 stretches with cues and Left/Right reminders, Start Stretch Timer), `components/MuscleMapCard.jsx` (small entry card on Today, Practice > Floor and Me). `stretchSegment(zoneId)` in `lib/routine.js` runs the zone's stretches in the BlockPlayer (`kind: 'stretch'`).
+
 Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
 
 ## curriculum.json schema
@@ -73,6 +75,10 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
     "workouts": [{ "id", "title", "short", "icon", "color", "description", "drills": [{ "id": "<drillId>", "sec": 15 }] }],
     "shufflePool": ["<drillId>"]                 // moves the Shuffle Challenge picks from
   },
+  "muscleZones": {                               // Stretch & Muscle Map
+    "note": "string",
+    "zones": [{ "id", "name", "emoji", "color", "views": ["front"|"back"], "helps", "usedIn": ["string"], "stretches": ["<drillId>"], "safety" }]
+  },
   // blocks may set "pinFirst": true so "Mix up the moves" keeps their first move first
   "sessionTemplate": {
     "generalWarmup": ["<drillId>"], "cooldown": ["<drillId>"],
@@ -96,7 +102,7 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   "schemaVersion": 1,
   "profile": { "name", "age", "startDate": "YYYY-MM-DD" },
   "skills": { "<skillId>": { "status": "not_started|learning|practicing|mastered", "practiceCount", "lastPracticed", "masteredAt" } },
-  "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|block|prep|trampoline|custom", "title"?, "blockIds": [], "skillIds": [], "durationSec" }],
+  "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|block|prep|trampoline|custom|stretch", "title"?, "blockIds": [], "skillIds": [], "durationSec" }],
   "customRoutines": [{ "id", "name", "drillIds": [], "createdAt", "updatedAt" }],
   "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false }
 }

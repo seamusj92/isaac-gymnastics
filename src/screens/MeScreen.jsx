@@ -3,17 +3,19 @@ import { Download, RotateCcw, Upload } from 'lucide-react'
 import { useProgress } from '../state/progress-context'
 import { exportState, parseImportFile } from '../lib/storage'
 import { skillById } from '../lib/curriculum'
+import MuscleMapCard from '../components/MuscleMapCard'
 import { blockById } from '../lib/routine'
 
 function sessionLabel(s) {
   if (s.type === 'trampoline') return `Trampoline: ${s.title || 'workout'}`
+  if (s.type === 'stretch') return s.title || 'Stretch'
   if (s.type === 'custom') return `⭐ ${s.title || 'My routine'}`
   if (s.type === 'block') return (s.blockIds || []).map((id) => blockById[id]?.title || id).join(', ')
   if (s.type === 'prep') return `Body prep: ${(s.skillIds || []).map((id) => skillById[id]?.name || id).join(', ')}`
   return (s.skillIds || []).map((id) => skillById[id]?.name || id).join(', ')
 }
 
-export default function MeScreen() {
+export default function MeScreen({ onOpenMap }) {
   const { state, updateProfile, replaceState, resetAll, setToast } = useProgress()
   const fileRef = useRef(null)
   const [error, setError] = useState(null)
@@ -87,6 +89,8 @@ export default function MeScreen() {
           </ul>
         )}
       </section>
+
+      <MuscleMapCard onOpen={onOpenMap} />
 
       <section className={card}>
         <h3 className="mb-1 font-extrabold">Backup</h3>

@@ -619,6 +619,19 @@
       ],
       "callout": "Swivel hips! Sit, twist, sit.",
       "safety": "Only after seat drops are easy. The twist happens upright, never upside down."
+    },
+    "calf-stretch": {
+      "name": "Wall Calf Stretch",
+      "type": "cooldown",
+      "durationSec": 25,
+      "sides": true,
+      "description": "Hands on a wall, step one foot back. Keep the back leg straight and press that heel into the floor.",
+      "cue": "Back heel down",
+      "cues": [
+        "Back leg straight",
+        "Press the back heel down",
+        "Hips move toward the wall"
+      ]
     }
   },
   "sessionTemplate": {
@@ -2108,5 +2121,182 @@
       "tramp-swivel-hips"
     ],
     "transitionSec": 8
+  },
+  "muscleZones": {
+    "note": "Learn what each body area helps with, then follow a gentle stretch. A stretch should feel like a gentle pull, never pain.",
+    "zones": [
+      {
+        "id": "calves",
+        "name": "Calves & Ankles",
+        "emoji": "🦶",
+        "color": "#0891b2",
+        "views": [
+          "front",
+          "back"
+        ],
+        "helps": "Your calves and ankles are your springs. They push you up for bounces and jumps, and soak up the landing so you can stick it.",
+        "usedIn": [
+          "Bounces",
+          "Landings",
+          "Ankle hops",
+          "Motorcycle stop"
+        ],
+        "stretches": [
+          "calf-stretch",
+          "cat-cow-down-dog"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "quads",
+        "name": "Front of Thighs (Quads)",
+        "emoji": "🦵",
+        "color": "#ea580c",
+        "views": [
+          "front"
+        ],
+        "helps": "The big muscles on the front of your thighs straighten your knees. They power leaps and tuck jumps and control your knees when you land.",
+        "usedIn": [
+          "Tuck jumps",
+          "Leaps",
+          "Squats",
+          "Landings"
+        ],
+        "stretches": [
+          "prone-quad",
+          "lunge-stretch"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "hamstrings",
+        "name": "Back of Thighs (Hamstrings)",
+        "emoji": "🙆",
+        "color": "#db2777",
+        "views": [
+          "back"
+        ],
+        "helps": "The back of your thighs lets you fold forward with straight legs. Loose hamstrings help with pikes, straddles and reaching for your toes.",
+        "usedIn": [
+          "Pike",
+          "Straddle",
+          "Pike jumps",
+          "Forward rolls"
+        ],
+        "stretches": [
+          "seated-hamstring",
+          "pike-stretch"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "hips",
+        "name": "Hips & Glutes",
+        "emoji": "🍑",
+        "color": "#7c3aed",
+        "views": [
+          "front",
+          "back"
+        ],
+        "helps": "Your hips and bottom muscles steer your legs and keep you balanced. They help with swivel hips, wide shapes and standing tall.",
+        "usedIn": [
+          "Swivel hips",
+          "Straddle",
+          "Star shape",
+          "Balance"
+        ],
+        "stretches": [
+          "figure-four",
+          "butterfly-stretch"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "core",
+        "name": "Belly & Core",
+        "emoji": "💪",
+        "color": "#059669",
+        "views": [
+          "front"
+        ],
+        "helps": "Your core is the middle of your body. It holds your hollow (dish) shape and keeps you steady in the air and on the mat.",
+        "usedIn": [
+          "Hollow / dish",
+          "Seat drops",
+          "Rolls",
+          "Handstand lead-ups"
+        ],
+        "stretches": [
+          "seal-stretch",
+          "belly-breaths"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "shoulders",
+        "name": "Shoulders & Chest",
+        "emoji": "🙌",
+        "color": "#2563eb",
+        "views": [
+          "front",
+          "back"
+        ],
+        "helps": "Your shoulders hold you up on your hands and let your arms reach high. Open shoulders help with supports, reaches and good posture.",
+        "usedIn": [
+          "Front support",
+          "Bear walk",
+          "Arm swings",
+          "Bridge prep"
+        ],
+        "stretches": [
+          "shoulder-opener",
+          "puppy-stretch"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "wrists",
+        "name": "Wrists & Forearms",
+        "emoji": "✋",
+        "color": "#b45309",
+        "views": [
+          "front",
+          "back"
+        ],
+        "helps": "Your wrists carry your weight whenever your hands are on the floor, like in bear walks, cartwheels and handstand lead-ups.",
+        "usedIn": [
+          "Bear walk",
+          "Cartwheels",
+          "Wall walks",
+          "Supports"
+        ],
+        "stretches": [
+          "wrist-prep",
+          "wrist-circles"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      },
+      {
+        "id": "back",
+        "name": "Back & Spine",
+        "emoji": "🐈",
+        "color": "#4f46e5",
+        "views": [
+          "back"
+        ],
+        "helps": "Your spine can round like a cat and arch like a seal. A bendy, strong back helps with rolls, arches and bridge foundations.",
+        "usedIn": [
+          "Arch shape",
+          "Rolls",
+          "Bridge prep",
+          "Superman"
+        ],
+        "stretches": [
+          "cat-cow",
+          "childs-pose"
+        ],
+        "safety": "Stretch to a gentle pull, never to pain. Breathe slowly and stay relaxed."
+      }
+    ]
   }
 }

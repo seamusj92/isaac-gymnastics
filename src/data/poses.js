@@ -127,6 +127,19 @@ export const POSES = {
     legL: [91, 91],
     arrows: [{ t: 'arc', c: ['H', 0, 0], r: 70, s: 122, e: 40, both: true }],
   },
+  'calf-stretch': {
+    // Leaning into a wall: front (far) knee bent, back (near) leg straight with the heel down.
+    torso: -62,
+    head: -58,
+    armL: [-14, -10],
+    armR: [-10, -6],
+    legL: [62, 104],
+    legR: [118, 118],
+    footL: 0,
+    footR: 0,
+    props: [{ t: 'wall', side: 'right' }],
+    arrows: [{ t: 'line', a: ['AR', -2, -24], b: ['AR', -2, -6] }],
+  },
 
   // ---------- Shapes, core & balance ----------
   'hollow-rocks': {

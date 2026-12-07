@@ -153,7 +153,9 @@ export default function BlockPlayer({ segments, onExit }) {
         const msg =
           seg.kind === 'prep'
             ? 'Body prep done. Great job!'
-            : seg.kind === 'trampoline'
+            : seg.kind === 'stretch'
+              ? 'Stretch done. Nice and loose!'
+              : seg.kind === 'trampoline'
               ? 'Trampoline workout complete. Awesome control!'
               : seg.kind === 'custom' || (isLastSeg && segments.length > 1)
                 ? 'Routine complete. Amazing work!'
@@ -519,7 +521,9 @@ function CompleteView({ seg, isLastSeg, count, next, onNext, onDone }) {
         <h2 className="mt-5 text-3xl font-black leading-tight">
           {seg.kind === 'prep'
             ? 'Body prep done!'
-            : seg.kind === 'trampoline'
+            : seg.kind === 'stretch'
+              ? 'Stretch complete!'
+              : seg.kind === 'trampoline'
               ? 'Workout complete!'
               : seg.kind === 'custom' || (isLastSeg && count > 1)
                 ? 'Routine complete!'

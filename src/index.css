@@ -75,3 +75,11 @@ button:focus-visible {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+
+/* Muscle map: the picked zone gently pulses. */
+@keyframes zone-pulse {
+  0%, 100% { fill-opacity: 0.9; }
+  50% { fill-opacity: 0.6; }
+}
+.zone-pulse { animation: zone-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .zone-pulse { animation: none; } }

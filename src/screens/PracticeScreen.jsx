@@ -7,6 +7,7 @@ import { BlockCard, FullRoutineCard } from '../components/RoutineCards'
 import { SectionTitle } from '../components/ui'
 import TrampolineSection from '../components/TrampolineSection'
 import CustomRoutines from '../components/CustomRoutines'
+import MuscleMapCard from '../components/MuscleMapCard'
 
 const MODES = [
   { id: 'floor', label: 'Floor' },
@@ -14,7 +15,7 @@ const MODES = [
   { id: 'mine', label: 'My routines' },
 ]
 
-export default function PracticeScreen({ onOpenSkill, play }) {
+export default function PracticeScreen({ onOpenSkill, play, onOpenMap }) {
   const [mode, setMode] = useState('floor')
   return (
     <div className="space-y-6">
@@ -31,14 +32,14 @@ export default function PracticeScreen({ onOpenSkill, play }) {
           </button>
         ))}
       </div>
-      {mode === 'floor' && <FloorPractice onOpenSkill={onOpenSkill} play={play} />}
+      {mode === 'floor' && <FloorPractice onOpenSkill={onOpenSkill} play={play} onOpenMap={onOpenMap} />}
       {mode === 'trampoline' && <TrampolineSection play={play} />}
       {mode === 'mine' && <CustomRoutines play={play} />}
     </div>
   )
 }
 
-function FloorPractice({ onOpenSkill, play }) {
+function FloorPractice({ onOpenSkill, play, onOpenMap }) {
   const { state, updateSettings } = useProgress()
   const done = blocksDoneToday(state)
   const focus = focusSkills(state)
@@ -67,6 +68,8 @@ function FloorPractice({ onOpenSkill, play }) {
           Each move: {timing.prestartSec}s get-ready, 20–25s active, {timing.transitionSec}s to change position. Pause or skip any time.
         </p>
       </section>
+
+      <MuscleMapCard onOpen={onOpenMap} />
 
       <section>
         <SectionTitle>Short blocks</SectionTitle>

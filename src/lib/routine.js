@@ -226,6 +226,18 @@ export function customSegment(routine) {
   )
 }
 
+// ---------- Muscle & Stretch Map ----------
+export const muscleZones = curriculum.muscleZones.zones
+export const zoneById = Object.fromEntries(muscleZones.map((z) => [z.id, z]))
+
+export function stretchSegment(zoneId) {
+  const z = zoneById[zoneId]
+  return makeSegment(
+    { id: `stretch-${z.id}`, kind: 'stretch', zoneId: z.id, title: `Stretch: ${z.name}`, short: 'Stretch', icon: 'Wind', color: z.color, safety: z.safety },
+    stepsForDrills(z.stretches, `stretch-${z.id}`),
+  )
+}
+
 export function formatMinutes(sec) {
   const m = sec / 60
   return m < 1 ? `${Math.round(sec)}s` : `~${Math.round(m * 2) / 2} min`
