@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowLeftRight, CheckCircle2, Play, ShieldAlert, X } from 'lucide-react'
+import { ArrowLeftRight, CheckCircle2, PersonStanding, Play, ShieldAlert, X } from 'lucide-react'
 import { curriculum, getDrill } from '../lib/curriculum'
 import { formatMinutes, muscleZones, stretchSegment, zoneById } from '../lib/routine'
 import MuscleMap from './MuscleMap'
@@ -28,7 +28,7 @@ export default function MuscleExplorer({ onClose, onStartStretch }) {
         <button onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-black/5" aria-label="Close map">
           <X size={22} />
         </button>
-        <h2 className="min-w-0 flex-1 text-lg font-black leading-tight">Stretch &amp; Muscle Map</h2>
+        <h2 className="min-w-0 flex-1 text-lg font-black leading-tight">Stretch Map</h2>
         <ViewToggle view={view} onChange={setView} />
       </div>
 
@@ -84,8 +84,10 @@ function ViewToggle({ view, onChange }) {
 function Intro() {
   return (
     <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
-      <div className="text-4xl">👆</div>
-      <h3 className="mt-2 text-xl font-black">Tap a body area</h3>
+      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-100 text-slate-600">
+        <PersonStanding size={24} />
+      </span>
+      <h3 className="mt-3 text-xl font-black">Tap a muscle area</h3>
       <p className="mt-1 leading-relaxed text-slate-600">{curriculum.muscleZones.note}</p>
       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-slate-500">
         <ArrowLeftRight size={16} /> Flip to <b>Back</b> to find hamstrings and your spine.
@@ -100,8 +102,13 @@ function ZoneCard({ zone, onStart }) {
     <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/80">
       <div className="px-5 pb-4 pt-5 text-white" style={{ backgroundColor: zone.color }}>
         <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl">{zone.emoji}</span>
-          <h3 className="text-xl font-black leading-tight">{zone.name}</h3>
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/20">
+            <PersonStanding size={22} />
+          </span>
+          <div className="min-w-0">
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-white/75">Body prep zone</div>
+            <h3 className="text-xl font-black leading-tight">{zone.name}</h3>
+          </div>
         </div>
         <p className="mt-3 leading-relaxed text-white/95">{zone.helps}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -114,7 +121,7 @@ function ZoneCard({ zone, onStart }) {
       </div>
 
       <div className="space-y-3 p-4">
-        <h4 className="px-1 text-sm font-extrabold uppercase tracking-wide text-slate-500">Try these stretches</h4>
+        <h4 className="px-1 text-sm font-extrabold uppercase tracking-wide text-slate-500">Gentle stretches</h4>
         {zone.stretches.map((id, i) => {
           const d = getDrill(id)
           const cues = (d.cues?.length ? d.cues : [d.cue]).slice(0, 2)

@@ -2123,18 +2123,17 @@
     "transitionSec": 8
   },
   "muscleZones": {
-    "note": "Learn what each body area helps with, then follow a gentle stretch. A stretch should feel like a gentle pull, never pain.",
+    "note": "Tap an area to see what it does in gymnastics and trampoline, then follow a gentle stretch. A stretch should feel like a gentle pull, never pain.",
     "zones": [
       {
         "id": "calves",
         "name": "Calves & Ankles",
-        "emoji": "🦶",
         "color": "#0891b2",
         "views": [
           "front",
           "back"
         ],
-        "helps": "Your calves and ankles are your springs. They push you up for bounces and jumps, and soak up the landing so you can stick it.",
+        "helps": "Your springs. They power every bounce and jump, and soak up the landing so you can stick it.",
         "usedIn": [
           "Bounces",
           "Landings",
@@ -2149,13 +2148,12 @@
       },
       {
         "id": "quads",
-        "name": "Front of Thighs (Quads)",
-        "emoji": "🦵",
+        "name": "Quads (Front Thigh)",
         "color": "#ea580c",
         "views": [
           "front"
         ],
-        "helps": "The big muscles on the front of your thighs straighten your knees. They power leaps and tuck jumps and control your knees when you land.",
+        "helps": "Straighten your knees. They drive leaps and tuck jumps and keep your knees steady when you land.",
         "usedIn": [
           "Tuck jumps",
           "Leaps",
@@ -2170,13 +2168,12 @@
       },
       {
         "id": "hamstrings",
-        "name": "Back of Thighs (Hamstrings)",
-        "emoji": "🙆",
+        "name": "Hamstrings (Back Thigh)",
         "color": "#db2777",
         "views": [
           "back"
         ],
-        "helps": "The back of your thighs lets you fold forward with straight legs. Loose hamstrings help with pikes, straddles and reaching for your toes.",
+        "helps": "Let you fold forward with straight legs. Looser hamstrings mean better pikes, straddles and toe reaches.",
         "usedIn": [
           "Pike",
           "Straddle",
@@ -2191,14 +2188,13 @@
       },
       {
         "id": "hips",
-        "name": "Hips & Glutes",
-        "emoji": "🍑",
+        "name": "Glutes & Hips",
         "color": "#7c3aed",
         "views": [
           "front",
           "back"
         ],
-        "helps": "Your hips and bottom muscles steer your legs and keep you balanced. They help with swivel hips, wide shapes and standing tall.",
+        "helps": "Steer your legs and keep you balanced. Key for swivel hips, wide shapes and standing tall.",
         "usedIn": [
           "Swivel hips",
           "Straddle",
@@ -2213,13 +2209,12 @@
       },
       {
         "id": "core",
-        "name": "Belly & Core",
-        "emoji": "💪",
+        "name": "Core",
         "color": "#059669",
         "views": [
           "front"
         ],
-        "helps": "Your core is the middle of your body. It holds your hollow (dish) shape and keeps you steady in the air and on the mat.",
+        "helps": "Your body's centre. It locks in the hollow (dish) shape and keeps you steady in the air and on the mat.",
         "usedIn": [
           "Hollow / dish",
           "Seat drops",
@@ -2235,13 +2230,12 @@
       {
         "id": "shoulders",
         "name": "Shoulders & Chest",
-        "emoji": "🙌",
         "color": "#2563eb",
         "views": [
           "front",
           "back"
         ],
-        "helps": "Your shoulders hold you up on your hands and let your arms reach high. Open shoulders help with supports, reaches and good posture.",
+        "helps": "Hold you up on your hands and let your arms reach high. Open shoulders help supports, reaches and posture.",
         "usedIn": [
           "Front support",
           "Bear walk",
@@ -2257,13 +2251,12 @@
       {
         "id": "wrists",
         "name": "Wrists & Forearms",
-        "emoji": "✋",
         "color": "#b45309",
         "views": [
           "front",
           "back"
         ],
-        "helps": "Your wrists carry your weight whenever your hands are on the floor, like in bear walks, cartwheels and handstand lead-ups.",
+        "helps": "Carry your weight whenever your hands are on the floor: bear walks, cartwheels and handstand lead-ups.",
         "usedIn": [
           "Bear walk",
           "Cartwheels",
@@ -2279,12 +2272,11 @@
       {
         "id": "back",
         "name": "Back & Spine",
-        "emoji": "🐈",
         "color": "#4f46e5",
         "views": [
           "back"
         ],
-        "helps": "Your spine can round like a cat and arch like a seal. A bendy, strong back helps with rolls, arches and bridge foundations.",
+        "helps": "Rounds like a cat and arches like a seal. A mobile, strong back helps rolls, arches and bridge prep.",
         "usedIn": [
           "Arch shape",
           "Rolls",
