@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Download, RotateCcw, Upload } from 'lucide-react'
+import { Download, Lock, RotateCcw, Upload } from 'lucide-react'
 import { useProgress } from '../state/progress-context'
 import { exportState, parseImportFile } from '../lib/storage'
 import { skillById } from '../lib/curriculum'
@@ -16,7 +16,7 @@ function sessionLabel(s) {
   return (s.skillIds || []).map((id) => skillById[id]?.name || id).join(', ')
 }
 
-export default function MeScreen({ onOpenMap }) {
+export default function MeScreen({ onOpenMap, onOpenParent, askParent }) {
   const { state, updateProfile, replaceState, resetAll, setToast } = useProgress()
   const fileRef = useRef(null)
   const [error, setError] = useState(null)
@@ -38,13 +38,18 @@ export default function MeScreen({ onOpenMap }) {
   }
 
   function onReset() {
-    if (window.confirm('Reset ALL progress back to a fresh start? Export a backup first if you want to keep it.')) {
-      resetAll()
-      setToast({ kind: 'practice', text: 'Progress reset.' })
-    }
+    askParent({
+      title: 'Reset everything?',
+      reason: 'This wipes skills, sessions, points and treats. Export a backup first if you want to keep them.',
+      then: () => {
+        if (!window.confirm('Reset ALL progress back to a fresh start?')) return
+        resetAll()
+        setToast({ kind: 'practice', text: 'Progress reset.' })
+      },
+    })
   }
 
-  const card = 'rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80'
+  const card = 'rounded-3xl surface p-5'
 
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
@@ -112,7 +117,12 @@ export default function MeScreen({ onOpenMap }) {
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-rose-200">
         <h3 className="mb-1 font-extrabold text-rose-700">Grown-up zone</h3>
-        <p className="mb-3 text-xs text-slate-500">PIN lock for check-ins and reset arrives in Step 3.</p>
+        <p className="mb-3 text-xs text-slate-500">
+          {state.settings.parentPin ? 'Locked with the Parent PIN.' : 'Set a 4-digit Parent PIN the first time you open it.'} Points, treats, skill check-ins and reset live here.
+        </p>
+        <button onClick={onOpenParent} className="mb-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 font-bold text-white">
+          <Lock size={18} /> Open Parent zone
+        </button>
         <button onClick={onReset} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-rose-50 font-bold text-rose-700 ring-1 ring-rose-200">
           <RotateCcw size={18} /> Reset demo data
         </button>

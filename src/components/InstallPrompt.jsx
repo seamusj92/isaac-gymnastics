@@ -15,7 +15,7 @@ export default function InstallCard() {
   }
 
   return (
-    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+    <section className="rounded-3xl surface p-5">
       <div className="flex items-start gap-3">
         <img src="/pwa-192x192.png" alt="" className="h-12 w-12 shrink-0 rounded-xl shadow-sm" />
         <div className="min-w-0">
@@ -53,7 +53,7 @@ export function InstallPill({ className = '' }) {
 
   return (
     <div className={`flex justify-center ${className}`}>
-      <div className="flex max-w-full items-center gap-1 rounded-full bg-white py-1 pl-1 pr-1 shadow-sm ring-1 ring-slate-200/80">
+      <div className="flex max-w-full items-center gap-1 rounded-full surface py-1 pl-1 pr-1">
         <button
           onClick={() => (canPrompt ? promptInstall() : setGuide(true))}
           className="flex min-h-10 min-w-0 items-center gap-2 rounded-full px-3 text-sm font-bold text-indigo-700 active:scale-[0.98]"

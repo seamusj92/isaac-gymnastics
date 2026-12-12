@@ -5,7 +5,7 @@ export default function MuscleMapCard({ onOpen, className = '' }) {
   return (
     <button
       onClick={onOpen}
-      className={`flex w-full items-center gap-3 rounded-2xl bg-white px-3 py-2.5 text-left shadow-sm ring-1 ring-slate-200/80 active:scale-[0.99] ${className}`}
+      className={`flex w-full items-center gap-3 rounded-2xl surface px-3 py-2.5 text-left active:scale-[0.99] ${className}`}
     >
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
         <PersonStanding size={22} />

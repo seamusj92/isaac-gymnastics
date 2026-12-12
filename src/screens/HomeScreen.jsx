@@ -1,23 +1,25 @@
 import { useProgress } from '../state/progress-context'
 import { curriculum } from '../lib/curriculum'
 import { blocks } from '../lib/routine'
-import { blocksDoneToday, currentPhase, focusSkills } from '../lib/progress'
+import { blocksDoneToday, focusSkills } from '../lib/progress'
 import SkillRow from '../components/SkillRow'
 import { FullRoutineCard } from '../components/RoutineCards'
 import BlockIcon from '../components/BlockIcon'
 import { Card, SectionTitle } from '../components/ui'
 import MuscleMapCard from '../components/MuscleMapCard'
+import RewardsRow from '../components/RewardsRow'
+import JourneyCard from '../components/JourneyCard'
 import { InstallPill } from '../components/InstallPrompt'
 
-export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
+export default function HomeScreen({ onOpenSkill, play, onOpenMap, onOpenRewards, onOpenJourney }) {
   const { state } = useProgress()
-  const phase = currentPhase(state)
   const focus = focusSkills(state)
   const done = blocksDoneToday(state)
 
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-6 lg:gap-8">
       <div className="min-w-0 space-y-4">
+        <JourneyCard onOpen={onOpenJourney} />
         <FullRoutineCard onStart={() => play.routine()} doneCount={done.size} />
 
         <div className="grid grid-cols-3 gap-2">
@@ -27,7 +29,7 @@ export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
               <button
                 key={b.id}
                 onClick={() => play.routine([b.id])}
-                className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-white p-2 text-center shadow-sm ring-1 ring-slate-200/80 active:scale-[0.98]"
+                className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl surface p-2 text-center active:scale-[0.98]"
               >
                 <span
                   className="grid h-9 w-9 place-items-center rounded-xl text-white"
@@ -41,14 +43,9 @@ export default function HomeScreen({ onOpenSkill, play, onOpenMap }) {
           })}
         </div>
 
+        <RewardsRow onOpen={onOpenRewards} />
         <MuscleMapCard onOpen={onOpenMap} />
 
-        <Card>
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-400">Phase {phase.order} mission</div>
-          <p className="mt-1.5 text-base font-semibold leading-snug text-slate-700">
-            {phase.emoji} {phase.goal}
-          </p>
-        </Card>
       </div>
 
       <section className="min-w-0">

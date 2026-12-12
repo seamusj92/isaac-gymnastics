@@ -44,7 +44,7 @@ export default function CustomRoutines({ play }) {
           {routines.map((r) => {
             const seg = customSegment(r)
             return (
-              <div key={r.id} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+              <div key={r.id} className="rounded-3xl surface p-4">
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="font-extrabold leading-tight [overflow-wrap:anywhere]">{r.name || 'My routine'}</div>
@@ -170,7 +170,7 @@ function Builder({ initial, onCancel, onSave }) {
                 {ids.map((id, i) => {
                   const d = getDrill(id)
                   return (
-                    <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-2xl bg-white p-1.5 pr-2 shadow-sm ring-1 ring-slate-200/80">
+                    <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-2xl surface p-1.5 pr-2">
                       <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-slate-50">
                         <MovementIllustration id={id} animate={false} color={ACCENT} className="h-full w-full" />
                       </span>
@@ -215,7 +215,7 @@ function Builder({ initial, onCancel, onSave }) {
                     key={d.id}
                     onClick={() => !full && setIds((l) => [...l, d.id])}
                     disabled={full}
-                    className="flex items-center gap-2 rounded-2xl bg-white p-1.5 pr-3 text-left shadow-sm ring-1 ring-slate-200/80 active:scale-[0.99] disabled:opacity-40"
+                    className="flex items-center gap-2 rounded-2xl surface p-1.5 pr-3 text-left active:scale-[0.99] disabled:opacity-40"
                   >
                     <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-slate-50">
                       <MovementIllustration id={d.id} animate={false} color={ACCENT} className="h-full w-full" />

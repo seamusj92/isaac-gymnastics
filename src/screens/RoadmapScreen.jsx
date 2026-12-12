@@ -4,9 +4,41 @@ import { useProgress } from '../state/progress-context'
 import { phases, skillsInPhase } from '../lib/curriculum'
 import { currentPhase, phaseStats } from '../lib/progress'
 import SkillRow from '../components/SkillRow'
+import JourneyScreen from './JourneyScreen'
+import SerpentScreen from './SerpentScreen'
 import { SectionTitle } from '../components/ui'
 
-export default function RoadmapScreen({ onOpenSkill }) {
+// Journey tab: the Serpent Trail (months and prizes), the skills trail, or the classic phase list.
+export default function RoadmapScreen({ onOpenSkill, view, setView, onOpenSerpent }) {
+  return (
+    <div className="space-y-4">
+      <div className="mx-auto flex w-full max-w-2xl justify-end lg:max-w-5xl">
+        <div className="surface inline-flex rounded-full p-1" role="tablist" aria-label="Journey view">
+          {[
+            ['serpent', 'Serpent'],
+            ['trail', 'Skills'],
+            ['list', 'List'],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={view === id}
+              onClick={() => setView(id)}
+              className={`min-h-9 rounded-full px-4 text-sm font-extrabold transition-colors ${view === id ? 'bg-slate-900 text-white' : 'text-slate-500'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {view === 'serpent' && <SerpentScreen onOpenSkill={onOpenSkill} />}
+      {view === 'trail' && <JourneyScreen onOpenSkill={onOpenSkill} onOpenSerpent={onOpenSerpent} />}
+      {view === 'list' && <PhaseList onOpenSkill={onOpenSkill} />}
+    </div>
+  )
+}
+
+function PhaseList({ onOpenSkill }) {
   const { state } = useProgress()
   const current = currentPhase(state)
   const [open, setOpen] = useState(current.id)
@@ -19,7 +51,7 @@ export default function RoadmapScreen({ onOpenSkill }) {
         const isOpen = open === p.id
         const isCurrent = current.id === p.id
         return (
-          <section key={p.id} className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/80">
+          <section key={p.id} className="overflow-hidden rounded-3xl surface">
             <button onClick={() => setOpen(isOpen ? null : p.id)} className="flex w-full items-center gap-3 p-4 text-left md:gap-4 md:p-5">
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl" style={{ backgroundColor: `${p.color}33` }}>
                 {st.complete ? '✅' : p.emoji}

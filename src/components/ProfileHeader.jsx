@@ -14,7 +14,7 @@ export default function ProfileHeader() {
   return (
     <header className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white">
       <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-      <div className="relative mx-auto max-w-5xl px-4 pb-6 pt-[max(env(safe-area-inset-top),1.25rem)] md:px-8 md:pb-8 md:pt-[max(env(safe-area-inset-top),2rem)]">
+      <div className="relative mx-auto max-w-5xl px-4 pb-5 pt-[max(env(safe-area-inset-top),1rem)] short:pb-3 md:px-8 md:pb-8 md:pt-[max(env(safe-area-inset-top),2rem)] short:md:pb-4 short:md:pt-[max(env(safe-area-inset-top),1rem)]">
         <div className="md:flex md:items-end md:gap-8">
           <div className="flex flex-1 items-center gap-3 md:gap-4">
             <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/15 text-3xl ring-2 ring-white/30 md:h-20 md:w-20 md:text-5xl">🤸</div>
@@ -44,7 +44,7 @@ export default function ProfileHeader() {
             </div>
           </div>
 
-          <div className="mt-5 md:mt-0 md:w-96">
+          <div className="mt-4 md:mt-0 md:w-96">
             <div className="mb-1.5 flex justify-between text-xs font-semibold text-white/85">
               <span>
                 {stats.counts.mastered} of {stats.total} skills mastered
@@ -54,7 +54,7 @@ export default function ProfileHeader() {
             <div className="h-2.5 overflow-hidden rounded-full bg-white/20">
               <div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${Math.max(pct, 2)}%` }} />
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div className="mt-2.5 grid grid-cols-3 gap-2 text-center md:mt-3 short:hidden">
               <Stat label="Learning" value={stats.counts.learning} />
               <Stat label="Practising" value={stats.counts.practicing} />
               <Stat label="Sessions" value={stats.sessions} />
@@ -68,7 +68,7 @@ export default function ProfileHeader() {
 
 function Stat({ label, value }) {
   return (
-    <div className="rounded-xl bg-white/10 py-2 ring-1 ring-white/10">
+    <div className="rounded-xl bg-white/10 py-1.5 ring-1 ring-white/10 md:py-2">
       <div className="text-lg font-black leading-none tabular-nums">{value}</div>
       <div className="mt-1 text-[11px] font-semibold text-white/80">{label}</div>
     </div>

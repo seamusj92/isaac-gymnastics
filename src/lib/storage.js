@@ -1,4 +1,5 @@
 // Local-first persistence. One versioned JSON blob in localStorage.
+import { createDefaultRewards, migrateRewards } from './rewards'
 export const STORAGE_KEY = 'isaac-gymnastics:v1'
 export const SCHEMA_VERSION = 1
 
@@ -18,11 +19,15 @@ export function createDefaultState() {
     sessions: [],
     // { id, name, drillIds: [], createdAt, updatedAt } built on the Practice tab
     customRoutines: [],
+    // Points, Weekly Treats & Lizard Quest (see lib/rewards.js)
+    rewards: createDefaultRewards(),
     settings: {
-      parentPin: null,
+      parentPin: null, // 4-digit Parent PIN (a kid-proof lock, not a password)
       audioMode: 'voice', // 'voice' | 'beeps' | 'off'
       shuffleBlocks: false, // mix up the moves inside each block (blocks stay in order)
       installPillDismissed: false, // the small 'Install the app' pill on Today
+      trailTheme: 'classic', // Journey look (src/theme/trail.js)
+      previewFutureMonths: false, // Parent zone: show fogged Serpent Trail months early
     },
   }
 }
@@ -44,6 +49,7 @@ function migrate(raw) {
     profile: { ...base.profile, ...(raw.profile || {}) },
     skills: raw.skills && typeof raw.skills === 'object' ? raw.skills : {},
     sessions: Array.isArray(raw.sessions) ? raw.sessions : [],
+    rewards: migrateRewards(raw.rewards),
     customRoutines: Array.isArray(raw.customRoutines) ? raw.customRoutines.filter((r) => r && Array.isArray(r.drillIds)) : [],
     settings: { ...base.settings, ...(raw.settings || {}) },
   }

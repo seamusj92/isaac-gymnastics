@@ -13,6 +13,9 @@ import { customSegment, prepSegment, stretchSegment, routineSegments, shuffleTra
 import { unlockAudio } from './lib/cues'
 import PoseGallery from './components/PoseGallery'
 import MuscleExplorer from './components/MuscleExplorer'
+import ParentGate from './components/ParentGate'
+import ParentPanel from './components/ParentPanel'
+import RewardsScreen from './screens/RewardsScreen'
 import { useProgress } from './state/progress-context'
 
 export default function App() {
@@ -30,7 +33,17 @@ function Shell() {
   const [skillId, setSkillId] = useState(null)
   const [player, setPlayer] = useState(null) // { key, segments }
   const [mapOpen, setMapOpen] = useState(false)
+  const [journeyView, setJourneyView] = useState('serpent') // serpent | trail | list
+  const openJourney = (view) => {
+    setJourneyView(view)
+    changeTab('roadmap')
+  }
   const openMap = () => setMapOpen(true)
+  // Parent PIN: `gate` asks for the PIN, then runs `then`. The Parent zone opens behind it.
+  const [gate, setGate] = useState(null) // { title, reason, then }
+  const [parentOpen, setParentOpen] = useState(false)
+  const askParent = (opts) => setGate(opts)
+  const openParent = () => askParent({ title: 'Parent zone', then: () => setParentOpen(true) })
 
   const openSkill = (id) => {
     setSkillId(id)
@@ -61,16 +74,29 @@ function Shell() {
     <div className="min-h-dvh bg-slate-50 pb-28 md:pb-32">
       <ProfileHeader />
       <main className="mx-auto w-full max-w-5xl px-4 py-5 md:px-8 md:py-8">
-        {tab === 'home' && <HomeScreen onOpenSkill={openSkill} play={play} onOpenMap={openMap} />}
-        {tab === 'roadmap' && <RoadmapScreen onOpenSkill={openSkill} />}
+        {tab === 'home' && <HomeScreen onOpenSkill={openSkill} play={play} onOpenMap={openMap} onOpenRewards={() => changeTab('rewards')} onOpenJourney={openJourney} />}
+        {tab === 'roadmap' && <RoadmapScreen onOpenSkill={openSkill} view={journeyView} setView={setJourneyView} onOpenSerpent={() => setJourneyView('serpent')} />}
         {tab === 'practice' && <PracticeScreen onOpenSkill={openSkill} play={play} onOpenMap={openMap} />}
-        {tab === 'me' && <MeScreen onOpenMap={openMap} />}
+        {tab === 'rewards' && <RewardsScreen onOpenParent={openParent} onOpenSerpent={() => openJourney('serpent')} />}
+        {tab === 'me' && <MeScreen onOpenMap={openMap} onOpenParent={openParent} askParent={askParent} />}
       </main>
       <BottomNav tab={tab} onChange={changeTab} />
-      {skillId && <SkillDetail skillId={skillId} onClose={() => setSkillId(null)} onOpenSkill={openSkill} onStartPrep={play.prep} />}
+      {skillId && <SkillDetail skillId={skillId} onClose={() => setSkillId(null)} onOpenSkill={openSkill} onStartPrep={play.prep} askParent={askParent} />}
       {/* The map stays open under the player, so Done returns to it. */}
       {mapOpen && <MuscleExplorer onClose={() => setMapOpen(false)} onStartStretch={play.stretch} />}
       {player && <BlockPlayer key={player.key} segments={player.segments} onExit={() => setPlayer(null)} />}
+      {parentOpen && <ParentPanel onClose={() => setParentOpen(false)} />}
+      {gate && (
+        <ParentGate
+          title={gate.title}
+          reason={gate.reason}
+          onCancel={() => setGate(null)}
+          onSuccess={() => {
+            setGate(null)
+            gate.then()
+          }}
+        />
+      )}
       <Toast />
     </div>
   )

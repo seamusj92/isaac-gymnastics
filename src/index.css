@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones turned sideways: very little height, so chrome gets slimmer. */
+@custom-variant short (@media (max-height: 500px));
+
 @theme {
   --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -83,3 +86,42 @@ button:focus-visible {
 }
 .zone-pulse { animation: zone-pulse 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .zone-pulse { animation: none; } }
+
+/* Parent PIN: wrong-PIN wiggle. */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- Design tokens: one calm surface style used across the app ---------- */
+@layer components {
+  /* Card surface: white, hairline border, soft two-layer shadow. */
+  .surface {
+    background-color: #fff;
+    border: 1px solid rgb(226 232 240 / 0.9);
+    box-shadow:
+      0 1px 2px rgb(15 23 42 / 0.04),
+      0 6px 20px -12px rgb(15 23 42 / 0.12);
+  }
+  /* Small uppercase label above a title. */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+}
+
+/* "You are here" glow on the Journey trail. */
+@keyframes trail-here {
+  0%, 100% { filter: drop-shadow(0 0 0 rgb(99 102 241 / 0)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 10px rgb(99 102 241 / 0.55)); transform: scale(1.06); }
+}
+.trail-here {
+  animation: trail-here 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-here { animation: none; }
+}

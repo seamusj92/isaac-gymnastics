@@ -11,5 +11,5 @@ export function SectionTitle({ children, sub, action }) {
 }
 
 export function Card({ className = '', children }) {
-  return <section className={`rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 ${className}`}>{children}</section>
+  return <section className={`rounded-3xl surface p-5 ${className}`}>{children}</section>
 }

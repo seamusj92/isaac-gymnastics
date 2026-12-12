@@ -53,7 +53,7 @@ function FloorPractice({ onOpenSkill, play, onOpenMap }) {
           onClick={() => updateSettings({ shuffleBlocks: !mix })}
           role="switch"
           aria-checked={mix}
-          className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left shadow-sm ring-1 ring-slate-200/80"
+          className="mt-3 flex w-full items-center gap-3 rounded-2xl surface px-4 py-3 text-left"
         >
           <Shuffle size={20} className={mix ? 'text-indigo-600' : 'text-slate-400'} />
           <span className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ function FloorPractice({ onOpenSkill, play, onOpenMap }) {
           {focus.map((s) => {
             const seg = prepSegment(s.id)
             return (
-              <div key={s.id} className="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-sm ring-1 ring-slate-200/80">
+              <div key={s.id} className="flex items-center gap-3 rounded-3xl surface p-3">
                 <button onClick={() => onOpenSkill(s.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-100 text-2xl">{s.emoji}</span>
                   <span className="min-w-0">

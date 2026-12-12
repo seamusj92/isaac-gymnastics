@@ -35,7 +35,7 @@ export default function MuscleExplorer({ onClose, onStartStretch }) {
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-6 landscape:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div className="min-w-0">
-            <div className="relative rounded-3xl bg-white p-3 shadow-sm ring-1 ring-slate-200/80">
+            <div className="relative rounded-3xl surface p-3">
               <MuscleMap view={view} selected={zoneId} onSelect={pick} className="mx-auto block h-[42dvh] max-h-[30rem] min-h-56 w-full landscape:h-[60dvh]" />
               <span className="absolute left-4 top-3 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
                 {view === 'front' ? 'Front' : 'Back'}
@@ -83,7 +83,7 @@ function ViewToggle({ view, onChange }) {
 
 function Intro() {
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+    <div className="rounded-3xl surface p-5">
       <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-100 text-slate-600">
         <PersonStanding size={24} />
       </span>
@@ -99,7 +99,7 @@ function Intro() {
 function ZoneCard({ zone, onStart }) {
   const seg = stretchSegment(zone.id)
   return (
-    <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200/80">
+    <div className="overflow-hidden rounded-3xl surface">
       <div className="px-5 pb-4 pt-5 text-white" style={{ backgroundColor: zone.color }}>
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/20">

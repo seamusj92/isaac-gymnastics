@@ -5,7 +5,7 @@ import { drillDose, getDrill, phaseById, skillById } from '../lib/curriculum'
 import { STATUSES } from '../lib/storage'
 import MovementIllustration from './MovementIllustration'
 
-export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep }) {
+export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep, askParent }) {
   const { state, setStatus, logPractice } = useProgress()
   const skill = skillById[skillId]
   if (!skill) return null
@@ -16,11 +16,13 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
 
   function choose(status) {
     if (status === 'mastered' && skill.requiresParentCheck) {
-      // Step 1 placeholder: a simple grown-up confirmation. Step 3 swaps this for the PIN gate.
-      const ok = window.confirm(
-        'Grown-up check-in:\n\nDid you watch this skill meet every mastery standard, with safe technique and a safe exit?',
-      )
-      if (!ok) return
+      // Grown-up check-in: a parent watched every mastery standard, with safe technique and a safe exit.
+      askParent({
+        title: 'Grown-up check-in',
+        reason: 'Did you watch this skill meet every mastery standard, with safe technique and a safe exit? Enter your PIN to confirm.',
+        then: () => setStatus(skill.id, status),
+      })
+      return
     }
     setStatus(skill.id, status)
   }
@@ -55,7 +57,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
         <div className="grid grid-cols-1 gap-4 px-4 md:grid-cols-2 md:items-start md:px-8">
           <div className="min-w-0 space-y-4">
           {/* Status */}
-          <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+          <section className="rounded-3xl surface p-5">
             <div className="mb-2 flex items-center justify-between">
               <h3 className="font-extrabold">My progress</h3>
               <span className="text-xs text-slate-500">Practised {prog.practiceCount || 0}×</span>
@@ -86,7 +88,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
           </section>
 
           {/* Body prep */}
-          <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+          <section className="rounded-3xl surface p-5">
             <h3 className="mb-1 flex items-center gap-2 font-extrabold">
               <Dumbbell size={18} className="text-emerald-600" /> Body Prep for This Move
             </h3>
@@ -125,7 +127,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
           <div className="min-w-0 space-y-4">
 
           {/* Mastery criteria */}
-          <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+          <section className="rounded-3xl surface p-5">
             <h3 className="mb-2 flex items-center gap-2 font-extrabold">
               <ListChecks size={18} className="text-amber-600" /> Mastered when…
             </h3>
@@ -140,7 +142,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
           </section>
 
           {/* Form cues */}
-          <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+          <section className="rounded-3xl surface p-5">
             <h3 className="mb-2 flex items-center gap-2 font-extrabold">
               <Lightbulb size={18} className="text-sky-600" /> Form cues
             </h3>
@@ -168,7 +170,7 @@ export default function SkillDetail({ skillId, onClose, onOpenSkill, onStartPrep
 
           {/* Prerequisites */}
           {skill.prerequisites.length > 0 && (
-            <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <section className="rounded-3xl surface p-5">
               <h3 className="mb-2 font-extrabold">Building blocks</h3>
               <div className="space-y-2">
                 {skill.prerequisites.map((id) => {

@@ -470,6 +470,59 @@ export const POSES = {
   }),
 }
 
+// ---------- Skill poses (for Journey milestones) ----------
+// Floor versions of the trampoline jumps, plus a few skill shapes. Upright and roll-only.
+const floor = (def) => ({ ...def, surface: 'floor' })
+Object.assign(POSES, {
+  'skill-star-shape': { front: true, torso: -90, head: -90, armL: [-142, -142], armR: [-38, -38], legL: [112, 112], legR: [68, 68], pointed: true },
+  'skill-straight-jump': floor(POSES['tramp-straight-bounce']),
+  'skill-tuck-jump': floor(POSES['tramp-tuck-jump']),
+  'skill-star-jump': floor(POSES['tramp-star-jump']),
+  'skill-half-turn': floor(POSES['tramp-half-turn']),
+  'skill-forward-roll': {
+    // Squat with hands down, tuck and roll over the rounded back, finish in a squat.
+    frameMs: [900, 650, 650, 1100],
+    frames: [
+      { ...POSES['squat-hold'], armL: [70, 80], armR: [66, 76], head: -40 },
+      { ...tuckBack, rotate: -70, arrows: [{ t: 'arc', c: ['M', 0, 0], r: 34, s: -150, e: -10 }] },
+      { ...tuckBack, rotate: 10 },
+      { ...POSES['squat-hold'], armL: [-10, -10], armR: [-14, -14] },
+    ],
+  },
+  'skill-bunny-hop': {
+    // Hands on the mat, small hop of the feet with bent knees (hips stay low).
+    frameMs: [800, 700],
+    frames: [
+      { ...quad, torso: 18, head: 62, legL: [60, 150], legR: [57, 148], footL: 150, footR: 150 },
+      { ...quad, torso: 40, head: 80, armL: [92, 92], armR: [90, 90], legL: [-30, 60], legR: [-33, 57], footL: 60, footR: 60, arrows: [up('H', 0, 10, -14)] },
+    ],
+  },
+})
+
+// Which picture shows each skill on the Journey (null = use the skill's emoji).
+export const SKILL_POSE = {
+  'dish-hold': 'hollow-rocks',
+  'arch-hold': 'superman-pulses',
+  'tuck-hold': 'tuck-rocks',
+  'star-shape': 'skill-star-shape',
+  'pike-sit': 'pike-stretch',
+  'straddle-sit': 'straddle-stretch',
+  'front-support': 'front-support-prep',
+  'rear-support': 'glute-bridge',
+  'motorcycle-landing': 'landing-stance',
+  'egg-roll': 'tuck-rocks',
+  'rock-and-roll': 'coconut-rock',
+  'forward-roll-incline': 'skill-forward-roll',
+  'forward-roll': 'skill-forward-roll',
+  'bear-walk': 'bear-plank',
+  'straight-jump': 'skill-straight-jump',
+  'tuck-star-jump': 'skill-tuck-jump',
+  'half-turn-jump': 'skill-half-turn',
+  'lunge-lever': 'lunge-stretch',
+  'down-dog-push': 'shoulder-push',
+  'bunny-hop': 'skill-bunny-hop',
+}
+
 export function getPose(id) {
   return POSES[id] || null
 }

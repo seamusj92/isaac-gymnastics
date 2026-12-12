@@ -28,7 +28,7 @@ export function FullRoutineCard({ onStart, doneCount }) {
 export function BlockCard({ block, done, onStart }) {
   const seg = blockSegment(block.id)
   return (
-    <div className="flex flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+    <div className="flex flex-col rounded-3xl surface p-4">
       <div className="flex items-start gap-3">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-sm" style={{ backgroundColor: block.color }}>
           <BlockIcon name={block.icon} size={22} />

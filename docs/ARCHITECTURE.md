@@ -46,7 +46,17 @@ Stretch & Muscle Map: `components/MuscleMap.jsx` (flat front/back vector charact
 
 Install: `lib/install.js` captures `beforeinstallprompt` at startup (imported in main.jsx) and exposes `useInstall()` ({ installed, ios, canPrompt, promptInstall }). `components/InstallPrompt.jsx` has the Me-tab card (1-tap install on Android/Chromium, 2-step Share → Add to Home Screen guide on iOS, menu hint elsewhere) and a dismissible pill at the bottom of Today (`settings.installPillDismissed`). Both hide when running standalone. PNG icons live in `public/` (pwa-192x192, pwa-512x512, maskable-icon-512x512, apple-touch-icon). Installing on a phone needs the built app served over HTTPS.
 
-Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `lib/progress.js`.
+Points History: `rewards.ledger` logs every point change (auto or parent, reason + optional note). Parents never delete entries; Undo sets `voidedAt` so the entry stops counting but stays visible. `components/PointsHistory.jsx` is the parent list (filters, Undo); the Rewards tab shows "My recent points". Old `{pts, at, label}` entries are migrated on load.
+
+Points & rewards: `lib/rewards.js` (chores +10 once a day; +25 for the first timed session a day, up to 3 days a week; +30 weekly bonus; parent adjustments; Weekly Treats are thresholds on this week's points and never spend anything). `screens/RewardsScreen.jsx` (Rewards tab), `components/RewardsRow.jsx` (one line on Today), `components/ParentGate.jsx` (4-digit PIN; also guards skill check-ins and reset), `components/ParentPanel.jsx` (confirm week, adjust points, redeem, edit treats and rules, history, change PIN, preview future months).
+
+Serpent Trail (Dec 2026 – Dec 2027): `lib/serpent.js` lists 13 monthly lizards (name + colour) and 5 dinosaur seasons (Dec–Feb, Mar–May, Jun–Aug, Sep–Nov, and a Dec 2027 finale). A lizard is reached with `settings.smallLizard` points earned in its month. Each month has a focus movement (`focus`) shown as a picture on the trail (`components/MovementThumb.jsx`, using `SKILL_POSE` in `data/poses.js`). A dinosaur is the bigger prize (`settings.bigPrizeName` / `bigPrizePrice`, default $20–$30): it is won by mastering the season's movement goal (default `goal`, parent override in `rewards.seasonGoals`) or when a parent confirms it (`rewards.goalConfirmed`); no points needed. Future months are fogged by date unless `settings.previewFutureMonths` is on. Redemptions live in `rewards.lizards` as `m:YYYY-MM` / `d:<season id>`; old Small/Big Lizard redemptions migrate to Dec 2026 / the first season. `components/SerpentTrail.jsx` draws the snake (SVG), `screens/SerpentScreen.jsx` is the default Journey view, `components/SerpentMini.jsx` is the compact card, `components/Creatures.jsx` has the colourable lizard.
+
+Journey: `lib/journey.js` turns curriculum + progress into ordered stops (phase, skills, belt camp) with done / current / open / locked. `screens/JourneyScreen.jsx` is the skills trail; `screens/RoadmapScreen.jsx` switches Serpent / Skills / List; `components/JourneyCard.jsx` is the "You are here" card on Today.
+
+Themes: every trail colour, icon and word is in `theme/trail.js` (`classic` today, picked by `settings.trailTheme`), so a Prehistoric theme is a new entry there. Shared styles: `.surface` (card) and `.eyebrow` (label) in `index.css`; the `short:` variant slims chrome on sideways phones.
+
+Planned: Streak Shield logic in `lib/progress.js`.
 
 ## curriculum.json schema
 ```jsonc
@@ -106,7 +116,14 @@ Planned: `components/ParentGate.jsx` with PIN (Step 3), Streak Shield logic in `
   "skills": { "<skillId>": { "status": "not_started|learning|practicing|mastered", "practiceCount", "lastPracticed", "masteredAt" } },
   "sessions": [{ "id", "date": "YYYY-MM-DD", "at": "ISO", "type": "skill|block|prep|trampoline|custom|stretch", "title"?, "blockIds": [], "skillIds": [], "durationSec" }],
   "customRoutines": [{ "id", "name", "drillIds": [], "createdAt", "updatedAt" }],
-  "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false, "installPillDismissed": false }
+  "rewards": {
+    "settings": { "choreDailyPts": 10, "sessionPts": 25, "sessionsPerWeek": 3, "weeklyBonusPts": 30, "bonusChoreDays": 5, "smallLizard": 500, "bigLizard": 1500 },
+    "treats": [{ "id", "name", "emoji", "price": "$0.50", "cost": 90 }],
+    "ledger": [{ "id", "delta": "+/- points", "reason", "note"?, "timestamp", "source": "auto|parent", "kind": "chore|session|bonus|adjust|treat|lizard|confirm", "date", "week": "YYYY-MM-DD (Monday)", "ref"?, "voidedAt"? }],
+    "confirmedWeeks": { "<weekKey>": { "at", "total" } },
+    "lizards": { "m:YYYY-MM | d:<season>": "ISO date redeemed" }
+  },
+  "settings": { "parentPin": null, "audioMode": "voice|beeps|off", "shuffleBlocks": false, "installPillDismissed": false, "trailTheme": "classic", "previewFutureMonths": false }
 }
 ```
 Export wraps this as `{ app: "isaac-gymnastics", exportedAt, data }`.

@@ -20,7 +20,7 @@ export default function SkillRow({ skill, onOpen }) {
   return (
     <button
       onClick={() => onOpen(skill.id)}
-      className={`flex min-h-16 w-full items-center gap-3 rounded-2xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-200/80 transition hover:ring-indigo-200 active:scale-[0.99] ${locked ? 'opacity-60' : ''}`}
+      className={`flex min-h-16 w-full items-center gap-3 rounded-2xl surface p-3 text-left transition hover:border-indigo-200 active:scale-[0.99] ${locked ? 'opacity-60' : ''}`}
     >
       <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-2xl">
         {locked ? <Lock size={18} className="text-slate-400" /> : skill.emoji}

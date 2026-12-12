@@ -15,7 +15,7 @@ export default function TrampolineSection({ play }) {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80 md:p-5">
+      <section className="rounded-3xl surface p-4 md:p-5">
         <div className="flex items-start gap-3">
           <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white ${ready ? 'bg-emerald-500' : 'bg-amber-500'}`}>
             <ShieldCheck size={22} />
@@ -73,7 +73,7 @@ export default function TrampolineSection({ play }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {workouts.map((w) => (
-          <div key={w.id} className="flex flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+          <div key={w.id} className="flex flex-col rounded-3xl surface p-4">
             <div className="flex items-start gap-3">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-sm" style={{ backgroundColor: w.color }}>
                 <BlockIcon name={w.icon} size={22} />
